@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none" role="img" aria-label="Editorial vector illustration showing concentric inclusion circles for low-literacy, vernacular, women, and disabled workers">
+  <rect width="640" height="440" rx="8" fill="#FFFDF9" />
+  <rect x="24" y="24" width="592" height="392" rx="4" stroke="#DDD7CC" stroke-width="1" />
+  <circle cx="320" cy="215" r="144" stroke="#DDD7CC" stroke-width="1.2" />
+  <circle cx="320" cy="215" r="102" stroke="#76716A" stroke-width="1" stroke-dasharray="5 5" />
+  <circle cx="320" cy="215" r="56" stroke="#C2410C" stroke-width="2" />
+  <circle cx="320" cy="215" r="10" fill="#C2410C" />
+  <!-- Four cardinal nodes -->
+  <circle cx="320" cy="71" r="6" fill="#16140F" />
+  <circle cx="464" cy="215" r="6" fill="#16140F" />
+  <circle cx="320" cy="359" r="6" fill="#16140F" />
+  <circle cx="176" cy="215" r="6" fill="#16140F" />
+  <text x="320" y="52" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#16140F">LOW-LITERACY WORKERS</text>
+  <text x="320" y="384" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#16140F">HOME-BASED WOMEN</text>
+  <text x="104" y="219" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#16140F">VERNACULAR</text>
+  <text x="536" y="219" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#16140F">ACCESSIBLE</text>
+</svg>

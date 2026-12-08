@@ -1,0 +1,841 @@
+{
+  "meta": {
+    "projectName": "Abhijñāna",
+    "asciiName": "abhijnana",
+    "devanagariName": "अभिज्ञान",
+    "tagline": "Be recognised for what you know.",
+    "alternateTagline": "A passport of skill, spoken into existence.",
+    "oneLiner": "A voice-first AI skill passport for India’s informal workers. They speak about their day; AI agents extract skills, score task-level AI exposure, build a reskilling path, and issue a QR-verifiable skill card.",
+    "ideaTitle80": "Abhijñāna: Voice-First AI Skill Passport & Task Exposure Guide for Informal Work",
+    "shortDesc250": "Voice-first AI agents turn vernacular work stories into NCO/NSQF-mapped skills, task-level AI exposure labels (safe, augmented, at-risk), audio reskilling paths, QR-verifiable skill cards, and bias-free skills-first employer job descriptions.",
+    "event": {
+      "name": "FITT × Microsoft AI Hackathon",
+      "program": "Unnati AI 2.0",
+      "organiser": "FITT, IIT Delhi in partnership with Microsoft",
+      "submissionNotice": "Submitted to the FITT × Microsoft AI Hackathon, Unnati AI 2.0",
+      "theme": "AI-Powered Workforce Transformation: Building an Inclusive Future of Work",
+      "applicationDeadline": "10 Dec 2026, 11:00 p.m. IST",
+      "onsiteDates": "16–18 Dec 2026"
+    },
+    "contactEmail": "team@abhijnana.in",
+    "repoUrl": "https://github.com/kritik8/abhijnana",
+    "liveUrl": "https://abhijnana.vercel.app"
+  },
+  "nameStory": {
+    "sectionTitle": "Why Abhijñāna",
+    "sanskritTitle": "अभिज्ञान",
+    "playTitle": "Abhijñānaśākuntalam",
+    "playSanskrit": "अभिज्ञानशाकुन्तलम्",
+    "signatureLine": "In Kālidāsa’s Abhijñānaśākuntalam, a ring of recognition, an abhijñāna, is what lets a person be seen for who they are. India’s informal workers carry great skill but no ring. Abhijñāna is that ring, made of their own voice.",
+    "shortForm": "Every worker deserves an abhijñāna: a token that says, ‘I know this, and I can prove it.’",
+    "contextParagraph": "In Kālidāsa’s classical drama Abhijñānaśākuntalam (\"Shakuntala recognised by the token\"), King Dushyanta fails to recognise Shakuntala under a curse until the signet ring he gave her—the abhijñāna—reappears and restores recognition. Across India’s informal economy, millions of workers hold deep practical mastery without formal paperwork to prove it. Abhijñāna turns a worker’s own spoken account of daily work into a portable, verifiable token of recognition."
+  },
+  "hero": {
+    "eyebrow": "Submitted to the FITT × Microsoft AI Hackathon · Unnati AI 2.0",
+    "headline": "Be recognised for what you know.",
+    "subheadline": "A voice-first AI skill passport for India’s informal workers. Speak about your work in Hindi or English; receive structured skills, task-level AI exposure guidance, an audio reskilling path, and a QR-verifiable skill card.",
+    "primaryCta": "Explore the system",
+    "secondaryCta": "Try live voice demo"
+  },
+  "scaleStats": [
+    {
+      "value": "74.3%",
+      "label": "Workers in the informal sector among non-agriculture workers (2022–23)",
+      "source": "MoSPI PLFS Annual Report (SDG Indicator 8.3.1)",
+      "verified": true
+    },
+    {
+      "value": "58.4%",
+      "label": "Share of workforce in self-employment, largely own-account and household work (2023–24)",
+      "source": "MoSPI PLFS Annual Report (July 2023 – June 2024)",
+      "verified": true
+    },
+    {
+      "value": "58.2%",
+      "label": "Regular wage/salaried non-agriculture workers with no written job contract (2023–24)",
+      "source": "MoSPI PLFS Annual Report (July 2023 – June 2024)",
+      "verified": true
+    },
+    {
+      "value": "61%",
+      "label": "Approximate share of women non-agriculture workers in informal sector enterprises (2023–24)",
+      "source": "MoSPI / PIB PLFS 2023–24 note",
+      "verified": true
+    },
+    {
+      "value": "~3,600",
+      "label": "Civilian occupations catalogued in India’s National Classification of Occupations (NCO-2015)",
+      "source": "Directorate General of Employment (DGE), MoLE",
+      "verified": true
+    },
+    {
+      "value": "[VERIFY]",
+      "label": "Share of informal workers holding formal NSQF/NSDC skill certificates",
+      "source": "[VERIFY: official MSDE / PLFS vocational training certificate statistic]",
+      "verified": false
+    }
+  ],
+  "problem": {
+    "eyebrow": "01 · Problem",
+    "title": "Real skill, invisible on paper.",
+    "lead": "India’s masons, tailors, delivery riders, domestic workers, and kirana staff run everyday commerce—yet remain illegible to formal hiring, upskilling, and credit.",
+    "gaps": [
+      {
+        "index": "01",
+        "title": "No portable proof of mastery",
+        "detail": "Informal workers learn on the job over years, but hold no certificates or written contracts. When moving cities or applying for better wages or micro-credit, they start from zero."
+      },
+      {
+        "index": "02",
+        "title": "Literacy and form barriers",
+        "detail": "Existing job portals and skilling platforms assume fluent English reading, multi-page forms, and CV templates—excluding the workers who need them most."
+      },
+      {
+        "index": "03",
+        "title": "Job-level panic instead of task clarity",
+        "detail": "Public narratives claim AI will replace entire jobs, offering no practical guidance on which daily tasks stay durable, which AI tools assist, and which routine tasks face automation."
+      },
+      {
+        "index": "04",
+        "title": "Exclusionary employer job posts",
+        "detail": "Small and mid-sized employers routinely gate entry-level roles behind arbitrary filters like ‘graduate only’ or gendered wording, shutting out capable informal talent."
+      }
+    ]
+  },
+  "inclusion": {
+    "eyebrow": "02 · Who we include",
+    "title": "Designed from the edges inward.",
+    "lead": "Instead of adapting an English corporate resume tool downward, Abhijñāna starts with those most frequently locked out of digital skilling.",
+    "groups": [
+      {
+        "title": "Low-literacy workers",
+        "need": "Cannot fill multi-field web forms or write CVs.",
+        "design": "Zero-typing voice capture, visual icon-assisted confirmation, and plain spoken summaries."
+      },
+      {
+        "title": "Vernacular speakers",
+        "need": "Think and describe their craft in Hindi and regional idioms, not HR jargon.",
+        "design": "Bilingual Hindi + English Web Speech input (`hi-IN`, `en-IN`) mapped deterministically to NCO/NSQF taxonomy terms."
+      },
+      {
+        "title": "Home-based women workers",
+        "need": "Tailors, artisans, and care workers whose labour inside homes goes unrecorded.",
+        "design": "Captures piece-rate, caregiving, and micro-enterprise tasks as formal occupational competencies."
+      },
+      {
+        "title": "Persons with disabilities",
+        "need": "Screen-only forms and text-heavy assessments create needless friction.",
+        "design": "Audio-first interaction loop, full keyboard navigation, AA contrast, and TTS playback of reskilling steps."
+      }
+    ]
+  },
+  "solution": {
+    "eyebrow": "03 · Solution",
+    "title": "Five steps from spoken work to verified proof.",
+    "lead": "No model training required. Four focused AI steps plus an employer rewrite module turn everyday speech into portable proof.",
+    "steps": [
+      {
+        "step": "01",
+        "name": "Voice Capture",
+        "summary": "Worker speaks naturally for 30–60 seconds in Hindi or English about what they do each day.",
+        "detail": "Browser Web Speech API (`hi-IN` / `en-IN`) transcribes speech locally with a simple editable fallback—no app download or English typing required."
+      },
+      {
+        "step": "02",
+        "name": "Skill Extractor Agent",
+        "summary": "Maps spoken tasks onto a curated NCO-2015 / NSQF-aligned occupation taxonomy.",
+        "detail": "Extracts concrete tools, materials, measurements, and workflows, then pauses for human-in-the-loop confirmation by the worker."
+      },
+      {
+        "step": "03",
+        "name": "Task Exposure Agent",
+        "summary": "Scores each individual task—not the whole job—as Safe, Augmented, or At Risk.",
+        "detail": "Every label includes a plain one-line explanation so the worker sees what stays human, what tools can help them earn more, and what to adapt."
+      },
+      {
+        "step": "04",
+        "name": "Reskilling Path Agent",
+        "summary": "Suggests 2–3 adjacent higher-value roles and a short micro-learning plan.",
+        "detail": "Delivered in simple Hindi/English sentences with built-in audio playback so non-readers can listen to next steps."
+      },
+      {
+        "step": "05",
+        "name": "QR-Verifiable Skill Card",
+        "summary": "Generates a shareable skill card linked to a cryptographically signed JSON verification view.",
+        "detail": "Employers or lenders scan the QR code to inspect confirmed skills, taxonomy codes, and consent-backed provenance."
+      }
+    ]
+  },
+  "taskExposure": {
+    "eyebrow": "04 · Task-level AI exposure",
+    "title": "AI reshapes tasks, not entire livelihoods.",
+    "lead": "Select a trade below to inspect illustrative task-level exposure scores, transparent reasons, and adjacent reskilling pathways.",
+    "illustrativeBadge": "Illustrative sample data — generated from curated taxonomy rules, not live user records",
+    "rubric": [
+      {
+        "status": "safe",
+        "label": "Safe",
+        "definition": "Physical dexterity, unpredictable home/site environments, or trust-heavy human judgement that current digital AI cannot replace."
+      },
+      {
+        "status": "augmented",
+        "label": "Augmented",
+        "definition": "Core craft remains human, while simple AI or smartphone tools (voice billing, photo quoting, route alerts) speed up work and raise income."
+      },
+      {
+        "status": "at_risk",
+        "label": "At Risk",
+        "definition": "Routine, template-based, or manual ledger/dispatch tasks increasingly automated by standard software or self-service apps."
+      }
+    ],
+    "trades": [
+      {
+        "id": "tailor",
+        "trade": "Tailor & Apparel Maker",
+        "persona": "Meena Devi · Home-based Boutique Tailor",
+        "ncoCode": "7531.0100",
+        "nsqfLevel": "Level 3",
+        "spokenSample": "Main ghar se ladies suits aur blouse silti hoon. Naap leti hoon, paper pe design banati hoon, silai machine se kapda jodti hoon, aur WhatsApp pe customers ko photo bhej kar daam batati hoon.",
+        "spokenTranslation": "I stitch ladies' suits and blouses from home. I take measurements, draft patterns on paper, stitch on my machine, and quote prices to customers on WhatsApp.",
+        "tasks": [
+          {
+            "task": "Custom body measurement & fabric drape adjustment",
+            "exposure": "safe",
+            "score": 18,
+            "reason": "Requires tactile judgement across diverse body shapes and stretch/weave behaviour."
+          },
+          {
+            "task": "Precision stitching, piping & complex alterations",
+            "exposure": "safe",
+            "score": 22,
+            "reason": "Fine manual dexterity and garment repair cannot be cheaply automated for custom pieces."
+          },
+          {
+            "task": "Pattern drafting & blouse design variation",
+            "exposure": "augmented",
+            "score": 52,
+            "reason": "AI visual catalogue & measurement calculators speed up custom design previews."
+          },
+          {
+            "task": "WhatsApp order tracking & price quoting",
+            "exposure": "augmented",
+            "score": 60,
+            "reason": "Voice-to-invoice templates and automated reminders save hours of manual follow-up."
+          },
+          {
+            "task": "Copying standard measurement charts onto paper slips",
+            "exposure": "at_risk",
+            "score": 78,
+            "reason": "Paper slip tracking is prone to loss and replaced by simple digital order logs."
+          }
+        ],
+        "adjacentRoles": [
+          {
+            "role": "Boutique Sample Master / Pattern Specialist",
+            "nsqfTarget": "Level 4",
+            "bridge": "Learn digital sizing charts and 3-day capsule collection costing via WhatsApp."
+          },
+          {
+            "role": "Apparel Quality Checker (Export Unit)",
+            "nsqfTarget": "Level 4",
+            "bridge": "Apply seam and stitch inspection skills to formal garment factory defect checklists."
+          }
+        ],
+        "microPlan": [
+          "Week 1: Save customer measurements using voice notes + structured tags instead of loose paper slips.",
+          "Week 2: Use photo lookbooks and clear itemised rate cards to quote higher-margin bridal/festive alterations.",
+          "Week 3: Complete a 2-hour audio module on standard sizing tolerances for boutique sample work."
+        ]
+      },
+      {
+        "id": "mason",
+        "trade": "Construction Mason",
+        "persona": "Ramesh Kumar · General Brick & Plaster Mason",
+        "ncoCode": "7112.0100",
+        "nsqfLevel": "Level 3",
+        "spokenSample": "Site pe eent ki chinai karta hoon, sahul aur level check karta hoon, cement masala ka hisaab lagata hoon, aur plaster finishing karta hoon.",
+        "spokenTranslation": "On site I lay brickwork, check plumb and spirit levels, estimate cement mortar ratios, and finish wall plastering.",
+        "tasks": [
+          {
+            "task": "Bricklaying, plumb alignment & uneven wall plastering",
+            "exposure": "safe",
+            "score": 14,
+            "reason": "Unstructured site surfaces and heavy physical coordination stay firmly human."
+          },
+          {
+            "task": "On-site mortar mixing & curing inspection",
+            "exposure": "safe",
+            "score": 20,
+            "reason": "Depends on local weather, sand moisture, and physical consistency checks."
+          },
+          {
+            "task": "Material quantity & cement-bag cost estimation",
+            "exposure": "augmented",
+            "score": 54,
+            "reason": "Voice-based calculators prevent material waste and help win independent sub-contracts."
+          },
+          {
+            "task": "Reading standard layout blueprints & elevations",
+            "exposure": "augmented",
+            "score": 48,
+            "reason": "Audio-guided visual markups help masons verify dimensions without fluent English."
+          },
+          {
+            "task": "Manual daily labour attendance & wage slips",
+            "exposure": "at_risk",
+            "score": 76,
+            "reason": "Contractors increasingly mandate digital muster rolls and UPI logs."
+          }
+        ],
+        "adjacentRoles": [
+          {
+            "role": "Site Supervisor / Assistant Mason Foreman",
+            "nsqfTarget": "Level 4",
+            "bridge": "Pair masonry experience with voice material estimation and digital muster logs."
+          },
+          {
+            "role": "Waterproofing & Tile-Fixing Specialist",
+            "nsqfTarget": "Level 4",
+            "bridge": "Add chemical waterproofing ratios and laser-level tiling for higher daily rates."
+          }
+        ],
+        "microPlan": [
+          "Week 1: Practise voice-based area and cement-bag calculations for room plastering quotes.",
+          "Week 2: Learn common waterproofing chemical mix ratios and surface prep checks via audio clips.",
+          "Week 3: Record 3 completed site photos with verified skill tags on your Skill Card."
+        ]
+      },
+      {
+        "id": "delivery",
+        "trade": "Last-Mile Delivery Rider",
+        "persona": "Iqbal Ansari · Hyperlocal Two-Wheeler Courier",
+        "ncoCode": "8321.0200",
+        "nsqfLevel": "Level 3",
+        "spokenSample": "Subah warehouse se parcel scan karta hoon, galiyon mein route nikaal ke COD cash aur UPI leta hoon, aur customer return verify karta hoon.",
+        "spokenTranslation": "In the morning I scan parcels at the hub, navigate narrow lanes, collect cash-on-delivery or UPI, and verify customer returns.",
+        "tasks": [
+          {
+            "task": "Last-50-metre navigation & gated-society handoff",
+            "exposure": "safe",
+            "score": 24,
+            "reason": "Unmapped lanes, local gatekeepers, and customer calls require human adaptability."
+          },
+          {
+            "task": "Cash-on-delivery reconciliation & return quality check",
+            "exposure": "augmented",
+            "score": 55,
+            "reason": "Photo-assisted damage checks protect riders from unfair penalty deductions."
+          },
+          {
+            "task": "Multi-stop route sequencing",
+            "exposure": "at_risk",
+            "score": 82,
+            "reason": "Dispatch algorithms already automate stop ordering and dynamic re-routing."
+          },
+          {
+            "task": "Standard delivery status updates & OTP logging",
+            "exposure": "at_risk",
+            "score": 85,
+            "reason": "Fully automated via app scans and automated customer messaging."
+          }
+        ],
+        "adjacentRoles": [
+          {
+            "role": "Dark-Store / Hub Inventory Coordinator",
+            "nsqfTarget": "Level 4",
+            "bridge": "Transition from road exposure to indoor shift-lead scanning, bin audits, and dispatch."
+          },
+          {
+            "role": "EV Fleet Field Technician (Basic)",
+            "nsqfTarget": "Level 4",
+            "bridge": "Leverage daily two-wheeler familiarity into battery swap and preventive maintenance."
+          }
+        ],
+        "microPlan": [
+          "Week 1: Document zero-dispute COD handling and hub sorting experience on your Skill Card.",
+          "Week 2: Complete a 3-part audio guide on warehouse inward/outward SKU discrepancy logging.",
+          "Week 3: Explore basic EV scooter diagnostics and charging-bay safety protocols."
+        ]
+      },
+      {
+        "id": "domestic",
+        "trade": "Domestic & Elder Care Worker",
+        "persona": "Sunita Devi · Household Cook & Elder Companion",
+        "ncoCode": "5322.0100",
+        "nsqfLevel": "Level 3",
+        "spokenSample": "Do gharon mein khana banati hoon, ek buzurgh dadi ji ko time pe dawai aur BP check karne mein madad karti hoon, aur rashan ki list banati hoon.",
+        "spokenTranslation": "I cook meals in two homes, help an elderly grandmother take medicines on time and check blood pressure, and manage grocery lists.",
+        "tasks": [
+          {
+            "task": "Physical elder assistance, mobility support & companionship",
+            "exposure": "safe",
+            "score": 10,
+            "reason": "Empathy, physical safety, and human trust cannot be replaced by software."
+          },
+          {
+            "task": "Fresh home cooking adapted to medical diet needs",
+            "exposure": "safe",
+            "score": 16,
+            "reason": "Sensory cooking judgement and kitchen hygiene remain hands-on."
+          },
+          {
+            "task": "Medication schedule reminders & vitals logging",
+            "exposure": "augmented",
+            "score": 49,
+            "reason": "Voice reminders in Hindi help log daily BP/sugar readings cleanly for family doctors."
+          },
+          {
+            "task": "Monthly household grocery list & expense tally",
+            "exposure": "at_risk",
+            "score": 74,
+            "reason": "Quick-commerce repeat baskets automate routine household re-ordering."
+          }
+        ],
+        "adjacentRoles": [
+          {
+            "role": "Certified Home Health & Geriatric Aide",
+            "nsqfTarget": "Level 4",
+            "bridge": "Formalise existing elder care with basic vitals charting and emergency red-flag awareness."
+          },
+          {
+            "role": "Institutional / Cloud Kitchen Prep Lead",
+            "nsqfTarget": "Level 4",
+            "bridge": "Combine multi-diet cooking with batch hygiene and portion standards."
+          }
+        ],
+        "microPlan": [
+          "Week 1: Listen to Hindi audio checklist on diabetic & low-sodium meal prep hygiene.",
+          "Week 2: Practise recording digital BP/thermometer readings using voice-guided log cards.",
+          "Week 3: Add verified care and dietary skills to share safely with healthcare staffing agencies."
+        ]
+      },
+      {
+        "id": "kirana",
+        "trade": "Kirana Store Assistant",
+        "persona": "Manoj Verma · Neighbourhood Grocery Counter Staff",
+        "ncoCode": "5223.0100",
+        "nsqfLevel": "Level 3",
+        "spokenSample": "Dukaan pe grahakon ko samaan tol ke deta hoon, udhaar khata likhta hoon, distributor se stock uthata hoon aur expiry date check karta hoon.",
+        "spokenTranslation": "At the shop I weigh goods for customers, maintain credit ledgers, receive distributor stock, and check expiry dates.",
+        "tasks": [
+          {
+            "task": "Customer rapport, local credit trust & custom loose weighing",
+            "exposure": "safe",
+            "score": 25,
+            "reason": "Neighbourhood relationships and judgement on trusted credit stay human-led."
+          },
+          {
+            "task": "Shelf replenishment & perishable freshness sorting",
+            "exposure": "safe",
+            "score": 28,
+            "reason": "Physical handling of varied packs and fresh produce remains manual."
+          },
+          {
+            "task": "Voice-based GST billing & WhatsApp neighbourhood orders",
+            "exposure": "augmented",
+            "score": 58,
+            "reason": "Speech-to-bill apps let staff serve phone orders rapidly without fluent typing."
+          },
+          {
+            "task": "Handwritten paper udhaar khata & manual stock tally",
+            "exposure": "at_risk",
+            "score": 81,
+            "reason": "UPI credit apps and barcode/ONDC catalogues replace manual paper ledgers."
+          }
+        ],
+        "adjacentRoles": [
+          {
+            "role": "ONDC / Digital Kirana Store Operator",
+            "nsqfTarget": "Level 4",
+            "bridge": "Move from counter helper to managing digital storefront stock and hyperlocal fulfilment."
+          },
+          {
+            "role": "FMCG Retail Store Merchandiser",
+            "nsqfTarget": "Level 4",
+            "bridge": "Apply FIFO expiry checks and distributor reconciliation in organised retail."
+          }
+        ],
+        "microPlan": [
+          "Week 1: Replace paper tallying with voice-entry inventory & expiry alerts.",
+          "Week 2: Learn basic barcode/UPI reconciliation and digital catalogue updates.",
+          "Week 3: Earn a verified Retail Inventory & Customer Handling Skill Card."
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "eyebrow": "05 · Architecture",
+    "title": "Grounded taxonomy, transparent agents, verifiable proof.",
+    "lead": "No expensive model fine-tuning. Curated NCO/NSQF JSON grounding keeps extraction accurate, auditable, and easy to run over any OpenAI-compatible endpoint.",
+    "nodes": [
+      {
+        "id": "voice",
+        "step": "1",
+        "title": "Voice Input",
+        "subtitle": "Web Speech API (`hi-IN`, `en-IN`)",
+        "detail": "Captures natural speech in browser with editable transcript and zero audio retention by default."
+      },
+      {
+        "id": "extractor",
+        "step": "2",
+        "title": "Skill Extractor + NCO/NSQF JSON",
+        "subtitle": "Structured schema + human confirmation",
+        "detail": "Maps informal descriptions to standardised occupation codes and lets the worker edit or remove any skill."
+      },
+      {
+        "id": "exposure",
+        "step": "3",
+        "title": "Task Exposure Scorer",
+        "subtitle": "Safe · Augmented · At Risk",
+        "detail": "Evaluates each confirmed task individually and attaches a plain-language one-line rationale."
+      },
+      {
+        "id": "reskill",
+        "step": "4",
+        "title": "Reskilling Path + TTS",
+        "subtitle": "2–3 adjacent roles + audio",
+        "detail": "Generates bridge steps in simple words and plays them aloud via browser speech synthesis."
+      },
+      {
+        "id": "card",
+        "step": "5",
+        "title": "Signed Skill Card",
+        "subtitle": "QR → verifiable JSON",
+        "detail": "Creates a portable card with QR verification URL backed by signed credential metadata."
+      },
+      {
+        "id": "employer",
+        "step": "6",
+        "title": "Employer JD Rewrite",
+        "subtitle": "Bias flags → skills-first",
+        "detail": "Flags exclusionary degree or gender gates in job descriptions and rewrites to match verified skills."
+      }
+    ],
+    "techStack": [
+      { "layer": "Frontend & Motion", "choice": "Next.js (App Router), TypeScript, Tailwind CSS, GSAP ScrollTrigger, Lenis" },
+      { "layer": "Voice & Audio", "choice": "Browser Web Speech API (SpeechRecognition hi-IN/en-IN + SpeechSynthesis TTS)" },
+      { "layer": "AI Orchestration", "choice": "Server-side LiteLLM OpenAI-compatible API + strict Zod JSON schema validation" },
+      { "layer": "Taxonomy Grounding", "choice": "Curated NCO-2015 / NSQF-aligned JSON occupation & task lookup" },
+      { "layer": "Credential Proof", "choice": "Signed JSON skill payload + QR verification endpoint (/verify)" },
+      { "layer": "Docs & Figures", "choice": "Single content.json → XeLaTeX Beamer Deck + A4 Report + Matplotlib vector PDFs" }
+    ]
+  },
+  "skillCard": {
+    "eyebrow": "06 · The Skill Card",
+    "title": "A ring of recognition you can hold and verify.",
+    "lead": "Hover or tap to inspect the QR verification side. Every card carries worker-confirmed skills, task exposure signals, and a verifiable JSON payload.",
+    "illustrativeSample": {
+      "cardId": "ABH-2026-IN-0419",
+      "badge": "Illustrative Credential",
+      "workerName": "Meena Devi",
+      "location": "Jaipur, Rajasthan",
+      "primaryTrade": "Tailor & Apparel Maker",
+      "ncoReference": "NCO 7531.0100 · NSQF Level 3",
+      "experienceSummary": "8+ years home-based custom garment stitching & alterations",
+      "confirmedSkills": [
+        "Custom body measurement & pattern drafting",
+        "Precision ladies' suit & blouse stitching",
+        "Fabric-specific drape & seam alteration",
+        "Digital photo quoting & customer order handling"
+      ],
+      "exposureSummary": { "safe": 2, "augmented": 2, "atRisk": 1 },
+      "issuedAt": "2026-12-16",
+      "confirmedByWorker": true,
+      "consentScope": "Shareable for employment & micro-enterprise credit verification; revocable at any time",
+      "signatureAlg": "HMAC-SHA256 / Ed25519 (Prototype Proof)",
+      "signatureDigest": "9f4c2a8b17e3d054...c81e"
+    }
+  },
+  "employerModule": {
+    "eyebrow": "07 · Employer module",
+    "title": "Fix the demand side too.",
+    "lead": "Even a perfect skill passport fails if job postings say ‘graduate only’. Employers paste a job description; Abhijñāna flags exclusionary filters and rewrites it skills-first.",
+    "before": {
+      "label": "Before · Exclusionary Job Post (Illustrative)",
+      "roleTitle": "Urgent Requirement: Boutique Helper / Delivery Boy",
+      "text": "Looking for young male candidate (age 20–28), minimum Graduate pass with fluent English speaking for tailoring workshop coordination and local sample pickup. Must write daily Excel reports. Salary negotiable.",
+      "flags": [
+        { "phrase": "Delivery Boy / young male", "issue": "Gender & age bias — excludes qualified women and older artisans." },
+        { "phrase": "minimum Graduate pass", "issue": "Degree inflation — irrelevant to garment coordination or local delivery." },
+        { "phrase": "fluent English speaking", "issue": "Language gate — shuts out vernacular workers who communicate clearly in Hindi." },
+        { "phrase": "write daily Excel reports", "issue": "Tool gate — can be replaced by voice logs or simple mobile check-ins." }
+      ]
+    },
+    "after": {
+      "label": "After · Skills-First Inclusive Rewrite (Illustrative)",
+      "roleTitle": "Workshop Coordinator & Sample Runner (All Genders)",
+      "text": "We welcome experienced apparel or logistics workers with verified practical skills. Core needs: reliable garment measurement checks or local two-wheeler route knowledge, Hindi or local language communication, and simple mobile photo/voice order updates. No degree required; Abhijñāna Skill Cards accepted.",
+      "improvements": [
+        "Removes gender and age filters to widen applicant pool",
+        "Replaces degree gate with NCO/NSQF-aligned practical competencies",
+        "Accepts voice/photo mobile updates instead of English Excel fluency"
+      ]
+    }
+  },
+  "impactMetrics": {
+    "eyebrow": "08 · Impact metrics",
+    "title": "What we will measure, honestly.",
+    "lead": "We report no invented user numbers. During our pilot and evaluation, Abhijñāna will track four concrete, auditable metrics.",
+    "metrics": [
+      {
+        "metric": "Skill Extraction Precision & Recall",
+        "target": "Compare agent-extracted NCO/NSQF skills against expert-annotated Hindi and English worker transcripts.",
+        "method": "Human-annotated benchmark across 5 informal trades."
+      },
+      {
+        "metric": "Worker Confirmation & Edit Rate",
+        "target": "Track how often workers accept, edit, or reject extracted skills during the human-in-the-loop check.",
+        "method": "Interactive review step before issuing any Skill Card."
+      },
+      {
+        "metric": "Vernacular Comprehension Score",
+        "target": "Test whether low-literacy workers accurately understand their Safe / Augmented / At-Risk task labels via audio playback.",
+        "method": "Post-session recall & comprehension check in Hindi/English."
+      },
+      {
+        "metric": "Bias Parity Across Subgroups",
+        "target": "Audit skill extraction depth and exposure scores across gender, Hindi/English dialect, and home-based vs. external trades.",
+        "method": "Controlled paired-transcript bias audit."
+      }
+    ]
+  },
+  "responsibleAi": {
+    "eyebrow": "09 · Responsible AI",
+    "title": "Built with guardrails from day one.",
+    "lead": "Informal workers face heightened privacy and algorithmic risks. Every step is designed to keep agency in the worker’s hands.",
+    "pillars": [
+      {
+        "title": "Explicit, revocable consent",
+        "detail": "Nothing is saved or shared without clear spoken and visual permission."
+      },
+      {
+        "title": "Deletable data by design",
+        "detail": "Workers can erase transcripts and revoke a Skill Card’s QR verification token at any time."
+      },
+      {
+        "title": "Worker confirms every skill",
+        "detail": "AI proposes structured tags; the worker approves, edits, or deletes before a card is issued."
+      },
+      {
+        "title": "Cross-subgroup bias audits",
+        "detail": "Regular checks across women vs. men, regional dialects, and home-based vs. formalised trades."
+      },
+      {
+        "title": "Transparent ‘why’ on every label",
+        "detail": "No opaque scores—each Safe, Augmented, or At-Risk tag carries a plain-language reason."
+      },
+      {
+        "title": "No sensitive-attribute inference",
+        "detail": "Prompts and schemas strictly forbid inferring caste, religion, age, or disability from voice or text."
+      }
+    ]
+  },
+  "onsitePlan": {
+    "eyebrow": "10 · On-site 3-day plan",
+    "title": "Three days at IIT Delhi, scoped to ship.",
+    "lead": "Assuming acceptance to the 16–18 Dec 2026 on-site finale, our build splits cleanly across three focused days.",
+    "days": [
+      {
+        "day": "Day 1 · 16 Dec",
+        "focus": "Taxonomy, Voice & Extraction Pipeline",
+        "tasks": [
+          "Lock curated 30-occupation NCO/NSQF JSON taxonomy and exposure rubric",
+          "Harden bilingual Web Speech capture + /api/analyze structured output endpoint",
+          "Run first 20 paired Hindi/English test transcripts for precision check"
+        ]
+      },
+      {
+        "day": "Day 2 · 17 Dec",
+        "focus": "Skill Card Signing, Audio UX & Employer Module",
+        "tasks": [
+          "Ship worker confirmation screen + Hindi/English TTS reskilling audio playback",
+          "Implement cryptographic QR verification page (/verify) and printable Skill Card",
+          "Build live Employer JD bias-flagging and skills-first rewriter"
+        ]
+      },
+      {
+        "day": "Day 3 · 18 Dec",
+        "focus": "Bias Audit, Polish & Live Judge Demo",
+        "tasks": [
+          "Execute gender & dialect parity audit across test personas; log metrics",
+          "Test offline/low-bandwidth graceful fallback and mobile responsiveness",
+          "Finalise live pitch walkthrough and QR judge handouts"
+        ]
+      }
+    ]
+  },
+  "taxonomySample": [
+    {
+      "ncoCode": "7531.0100",
+      "nsqf": "L3",
+      "occupation": "Tailor (General / Ladies)",
+      "coreTasks": "Measurement, pattern drafting, stitching, alteration",
+      "adjacentRole": "Sample Master / Quality Checker (L4)"
+    },
+    {
+      "ncoCode": "7112.0100",
+      "nsqf": "L3",
+      "occupation": "Bricklayer & Construction Mason",
+      "coreTasks": "Brickwork, plumb alignment, plastering, mortar mix",
+      "adjacentRole": "Waterproofing Specialist / Foreman (L4)"
+    },
+    {
+      "ncoCode": "8321.0200",
+      "nsqf": "L3",
+      "occupation": "Two-Wheeler Delivery Rider",
+      "coreTasks": "Parcel scan, lane routing, COD/UPI, return check",
+      "adjacentRole": "Hub Inventory Coordinator (L4)"
+    },
+    {
+      "ncoCode": "5322.0100",
+      "nsqf": "L3",
+      "occupation": "Home Care & Domestic Aide",
+      "coreTasks": "Elder mobility support, meal prep, medication log",
+      "adjacentRole": "Certified Geriatric Care Aide (L4)"
+    },
+    {
+      "ncoCode": "5223.0100",
+      "nsqf": "L3",
+      "occupation": "Kirana / Retail Shop Assistant",
+      "coreTasks": "Weighing, customer credit, shelf FIFO, billing",
+      "adjacentRole": "ONDC Digital Store Operator (L4)"
+    },
+    {
+      "ncoCode": "7411.0100",
+      "nsqf": "L3",
+      "occupation": "Domestic Wireman / Electrician",
+      "coreTasks": "Fault tracing, MCB fitting, house wiring, safety check",
+      "adjacentRole": "Solar Rooftop Installer (L4)"
+    },
+    {
+      "ncoCode": "7126.0100",
+      "nsqf": "L3",
+      "occupation": "Plumber (General)",
+      "coreTasks": "Pipe threading, leak sealing, sanitary fixture fitment",
+      "adjacentRole": "Building MEP Maintenance Tech (L4)"
+    },
+    {
+      "ncoCode": "5141.0100",
+      "nsqf": "L3",
+      "occupation": "Beauty & Hair Care Practitioner",
+      "coreTasks": "Hair styling, skin prep, hygiene, client consultation",
+      "adjacentRole": "Salon Trainer / Bridal Specialist (L4)"
+    }
+  ],
+  "competitiveLandscape": [
+    {
+      "solution": "Traditional Job Portals",
+      "voiceFirst": "No (Text forms)",
+      "taskExposure": "None",
+      "verifiableProof": "Unverified PDF CV",
+      "employerBiasFix": "No"
+    },
+    {
+      "solution": "Formal ITI / NSDC Portals",
+      "voiceFirst": "Limited",
+      "taskExposure": "None",
+      "verifiableProof": "Course-only (excludes prior learning)",
+      "employerBiasFix": "No"
+    },
+    {
+      "solution": "Generic AI Chatbots",
+      "voiceFirst": "Unstructured",
+      "taskExposure": "Generic job guesses",
+      "verifiableProof": "None",
+      "employerBiasFix": "No"
+    },
+    {
+      "solution": "Abhijñāna",
+      "voiceFirst": "Yes (Hindi + English)",
+      "taskExposure": "Yes (Task-level + why)",
+      "verifiableProof": "Yes (Worker-confirmed QR JSON)",
+      "employerBiasFix": "Yes (Skills-first JD rewriter)"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Dialect & noisy-environment ASR errors",
+      "mitigation": "Editable bilingual transcript + worker confirmation step before any skill is saved."
+    },
+    {
+      "risk": "AI hallucinating unpossessed skills",
+      "mitigation": "Strict NCO/NSQF JSON taxonomy grounding, Zod schema enforcement, and explicit user approval."
+    },
+    {
+      "risk": "Employer mistrust of self-reported skills",
+      "mitigation": "Separate self-declared work history from task-level evidence notes and transparent verification metadata."
+    },
+    {
+      "risk": "Connectivity drops on low-end phones",
+      "mitigation": "Lightweight web bundle, small JSON payloads, and graceful offline/canned fallback."
+    },
+    {
+      "risk": "Worker anxiety over ‘At Risk’ task labels",
+      "mitigation": "Frame exposure constructively alongside Safe strengths and immediate audio-guided micro-reskilling."
+    }
+  ],
+  "roadmap": [
+    {
+      "phase": "Phase 1 · Months 1–3",
+      "title": "Community Pilot & Evaluation",
+      "detail": "Partner with worker collectives and Common Service Centres (CSCs) to benchmark extraction accuracy and comprehension across 5 trades."
+    },
+    {
+      "phase": "Phase 2 · Months 4–6",
+      "title": "Portable Open Credentials & Language Expansion",
+      "detail": "Align QR payload with W3C Verifiable Credentials / OpenBadges and expand voice input beyond Hindi & English."
+    },
+    {
+      "phase": "Phase 3 · Months 7–12",
+      "title": "Employer & Micro-Credit Ecosystem",
+      "detail": "Provide lightweight verification APIs for MSME employers, skilling providers, and livelihood lenders."
+    }
+  ],
+  "team": {
+    "eyebrow": "11 · Team",
+    "title": "Three builders, one shared conviction.",
+    "lead": "Working together to make AI legible, inclusive, and useful for the people who keep India running.",
+    "members": [
+      {
+        "name": "Rashmi",
+        "role": "Product, Inclusion Research & Responsible AI",
+        "bio": "Leads worker-centric UX, bilingual comprehension design, and bias-audit methodology. [VERIFY: full bio & photo]",
+        "initials": "R"
+      },
+      {
+        "name": "Shardul",
+        "role": "AI Agents, NCO/NSQF Taxonomy & Backend",
+        "bio": "Architects structured skill extraction, task-exposure scoring, and signed verification schemas. [VERIFY: full bio & photo]",
+        "initials": "Sh"
+      },
+      {
+        "name": "Shalini",
+        "role": "Voice Frontend, Skill Card & Employer Module",
+        "bio": "Builds Web Speech workflows, accessible audio playback, and the skills-first employer rewriter. [VERIFY: full bio & photo]",
+        "initials": "Sl"
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "mospi-plfs-2024",
+      "citation": "National Statistical Office (NSO), Ministry of Statistics and Programme Implementation (MoSPI), Government of India. Periodic Labour Force Survey (PLFS) Annual Report, July 2023 – June 2024."
+    },
+    {
+      "id": "mospi-sdg-831",
+      "citation": "Ministry of Statistics and Programme Implementation (MoSPI). SDG Indicator 8.3.1: Proportion of informal employment in non-agriculture employment (PLFS series 2017–18 to 2022–23)."
+    },
+    {
+      "id": "dge-nco-2015",
+      "citation": "Directorate General of Employment (DGE), Ministry of Labour and Employment, Government of India. National Classification of Occupations (NCO-2015), Volumes I & II (aligned with ISCO-08)."
+    },
+    {
+      "id": "msde-nsqf",
+      "citation": "Ministry of Skill Development and Entrepreneurship (MSDE), Government of India. National Skills Qualifications Framework (NSQF) & Qualification Pack / National Occupational Standards (QP-NOS) guidelines."
+    },
+    {
+      "id": "kalidasa",
+      "citation": "Kālidāsa. Abhijñānaśākuntalam (classical Sanskrit drama; plot reference to the signet ring of recognition)."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+# Dependencies & build
+node_modules/
+.pnpm-store/
+
+# Next.js
+web/.next/
+web/out/
+web/build/
+web/next-env.d.ts
+*.tsbuildinfo
+.vercel
+
+# Environment
+.env
+.env*.local
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.vrb
+*.bbl
+*.blg
+*.xdv
+*.run.xml
+*.bcf
+_minted*/
+latex/deck/*.pdf
+latex/report/*.pdf
+!latex/dist/*.pdf
+
+# OS
+.DS_Store
+Thumbs.db
