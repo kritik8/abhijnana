@@ -792,23 +792,23 @@ export function AbhijnanaShowcase() {
               <div className="flex items-center gap-3 py-2">
                 <img
                   src="/assets/logos/abhijnana-mark.svg"
-                  alt="Abhijñāna team mark"
-                  className="h-10 w-10"
+                  alt="Abhijñāna minimalistic ring logo"
+                  className="h-9 w-9"
                 />
                 <span className="text-xs font-medium text-[var(--ink)]">
                   Team Abhijñāna
                 </span>
               </div>
-              <img
-                src="/assets/logos/fitt-iitd-placeholder.svg"
-                alt="Placeholder for official FITT, IIT Delhi logo"
-                className="h-11 w-auto"
-              />
-              <img
-                src="/assets/logos/unnati-ai-placeholder.svg"
-                alt="Placeholder for official Unnati AI 2.0 logo"
-                className="h-11 w-auto"
-              />
+              <div className="rounded bg-[#FFFDF9] px-3 py-2">
+                <img
+                  src="/assets/logos/fiit-iitdelhi.webp"
+                  alt="Foundation for Innovation and Technology Transfer (FITT), IIT Delhi"
+                  className="h-9 w-auto object-contain"
+                />
+              </div>
+              <span className="text-xs font-medium tracking-wide text-[var(--muted)]">
+                Unnati AI 2.0 · in partnership with Microsoft
+              </span>
             </div>
 
             <div className="flex items-center gap-2 text-xs text-[var(--muted)]">

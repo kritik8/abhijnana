@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Abhijñāna ring emblem">
-  <circle cx="60" cy="60" r="46" stroke="#C2410C" stroke-width="2.5" />
-  <circle cx="60" cy="60" r="36" stroke="#16140F" stroke-width="1" stroke-dasharray="4 4" />
-  <circle cx="60" cy="14" r="4" fill="#C2410C" />
-  <path d="M44 66C44 55 51 47 60 47C69 47 76 55 76 66" stroke="#16140F" stroke-width="2" stroke-linecap="round" />
-  <path d="M51 74C54 71 57 70 60 70C63 70 66 71 69 74" stroke="#C2410C" stroke-width="2" stroke-linecap="round" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Abhijñāna minimalistic ring emblem">
+  <circle cx="32" cy="34" r="19" stroke="#16140F" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="104 16" transform="rotate(-55 32 34)" />
+  <circle cx="32" cy="15" r="4" fill="#C2410C" />
+  <circle cx="32" cy="34" r="6" stroke="#C2410C" stroke-width="1.8" />
 </svg>
