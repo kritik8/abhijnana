@@ -1,0 +1,127 @@
+% Shared visual identity & macros for Abhijñāna Beamer Deck and A4 Report
+\ProvidesPackage{theme}[2026/12/08 Abhijnana Editorial Theme]
+
+\RequirePackage{xcolor}
+\RequirePackage{fontspec}
+\RequirePackage{polyglossia}
+\RequirePackage{tikz}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{graphicx}
+\RequirePackage{qrcode}
+\RequirePackage{fontawesome5}
+\@ifclassloaded{beamer}{}{\RequirePackage{enumitem}}
+
+% ── Design System Palette (Light) ──────────────────────────────────────────────
+\definecolor{AbBg}{HTML}{F6F3EE}
+\definecolor{AbInk}{HTML}{16140F}
+\definecolor{AbMuted}{HTML}{76716A}
+\definecolor{AbLine}{HTML}{DDD7CC}
+\definecolor{AbCard}{HTML}{FFFDF9}
+\definecolor{AbAccent}{HTML}{C2410C}
+\definecolor{AbSafe}{HTML}{3F7D58}
+\definecolor{AbAugmented}{HTML}{B7791F}
+\definecolor{AbAtRisk}{HTML}{B4443A}
+
+% Soft tinted backgrounds for status chips
+\definecolor{AbSafeBg}{HTML}{EBF3EE}
+\definecolor{AbAugmentedBg}{HTML}{F9F1E2}
+\definecolor{AbAtRiskBg}{HTML}{F8EAE9}
+\definecolor{AbAccentBg}{HTML}{FAEDE7}
+
+% ── Typography (self-hosted in ../shared/fonts/) ───────────────────────────────
+\setdefaultlanguage{english}
+\setotherlanguage{hindi}
+
+\newfontfamily\displayserif{InstrumentSerif-Regular.ttf}[
+  Path = ../shared/fonts/,
+  ItalicFont = InstrumentSerif-Italic.ttf
+]
+
+\setsansfont{Inter-Regular.ttf}[
+  Path = ../shared/fonts/,
+  BoldFont = Inter-SemiBold.ttf,
+  ItalicFont = Inter-Italic.ttf,
+  FontFace = {l}{n}{Inter-Light.ttf},
+  FontFace = {m}{n}{Inter-Medium.ttf}
+]
+
+\setmainfont{Inter-Regular.ttf}[
+  Path = ../shared/fonts/,
+  BoldFont = Inter-SemiBold.ttf,
+  ItalicFont = Inter-Italic.ttf
+]
+
+\newfontfamily\devanagarifont{NotoSansDevanagari-Regular.ttf}[
+  Path = ../shared/fonts/,
+  Script = Devanagari,
+  BoldFont = NotoSansDevanagari-Bold.ttf
+]
+\newfontfamily\devanagarifontsf{NotoSansDevanagari-Regular.ttf}[
+  Path = ../shared/fonts/,
+  Script = Devanagari,
+  BoldFont = NotoSansDevanagari-Bold.ttf
+]
+\newfontfamily\hindifont{NotoSansDevanagari-Regular.ttf}[
+  Path = ../shared/fonts/,
+  Script = Devanagari,
+  BoldFont = NotoSansDevanagari-Bold.ttf
+]
+
+% Fallback clean macro for Devanagari (polyglossia defines \texthindi when hindi is loaded)
+\AtBeginDocument{%
+  \providecommand{\texthindi}[1]{{\devanagarifont #1}}%
+}
+
+% ── Shared Data Macros (generated from /content/content.json) ──────────────────
+\input{../shared/generated_content.tex}
+
+% ── UI & Badge Helpers ─────────────────────────────────────────────────────────
+\newcommand{\hairline}{\noindent\textcolor{AbLine}{\rule{\linewidth}{0.6pt}}}
+
+\newcommand{\eyebrow}[1]{%
+  {\fontsize{7.5}{9}\selectfont\bfseries\color{AbAccent}\MakeUppercase{#1}}\par
+}
+
+\newcommand{\chip}[3]{%
+  \tikz[baseline=(n.base)]\node[
+    fill=#2,
+    draw=#1!40,
+    line width=0.4pt,
+    rounded corners=2pt,
+    inner xsep=5pt,
+    inner ysep=2.2pt,
+    font=\fontsize{7.2}{8.5}\selectfont\bfseries\color{#1}
+  ] (n) {#3};%
+}
+
+\newcommand{\chipSafe}[1]{\chip{AbSafe}{AbSafeBg}{#1}}
+\newcommand{\chipAugmented}[1]{\chip{AbAugmented}{AbAugmentedBg}{#1}}
+\newcommand{\chipAtRisk}[1]{\chip{AbAtRisk}{AbAtRiskBg}{#1}}
+\newcommand{\chipAccent}[1]{\chip{AbAccent}{AbAccentBg}{#1}}
+
+\newcommand{\illustrativeBadge}{%
+  \tikz[baseline=(b.base)]\node[
+    draw=AbMuted!60,
+    fill=AbCard,
+    rounded corners=2pt,
+    inner xsep=5pt,
+    inner ysep=2pt,
+    font=\fontsize{7}{8}\selectfont\color{AbMuted}
+  ] (b) {ILLUSTRATIVE SAMPLE};%
+}
+
+\newcommand{\abCard}[2][1.0\linewidth]{%
+  \begin{tikzpicture}
+    \node[
+      fill=AbCard,
+      draw=AbLine,
+      line width=0.6pt,
+      rounded corners=3pt,
+      inner sep=8pt,
+      text width=#1-20pt,
+      align=left
+    ] {#2};
+  \end{tikzpicture}%
+}

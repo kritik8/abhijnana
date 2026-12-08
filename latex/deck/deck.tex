@@ -1,0 +1,800 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage{../shared/theme}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ── Minimal Editorial Beamer Chrome ─────────────────────────────────────────────
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=AbBg}
+\setbeamercolor{normal text}{fg=AbInk}
+\setbeamercolor{frametitle}{fg=AbInk}
+\setbeamersize{text margin left=1.4cm, text margin right=1.4cm}
+
+\setbeamertemplate{headline}{%
+  \ifnum\theframenumber>1
+    \vspace{0.25cm}%
+    \hspace{1.4cm}\textcolor{AbLine}{\rule{\dimexpr\paperwidth-2.8cm\relax}{0.5pt}}%
+  \fi
+}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{0.1cm}%
+  {\displayserif\fontsize{21}{24}\selectfont\color{AbInk}\insertframetitle\par}%
+  \vspace{0.05cm}%
+}
+
+\setbeamertemplate{footline}{%
+  \ifnum\theframenumber>1
+    \ifnum\theframenumber<\inserttotalframenumber
+      \hspace{1.4cm}%
+      {\fontsize{7.2}{9}\selectfont\color{AbMuted}\projname\ · \eventname}%
+      \hfill%
+      {\fontsize{7.5}{9}\selectfont\color{AbMuted}\insertframenumber\ /\ \inserttotalframenumber}%
+      \hspace{1.4cm}\vspace{0.22cm}%
+    \fi
+  \fi
+}
+
+% Placeholder logo boxes (strictly marked placeholder; never fabricating official logos)
+\newcommand{\teamEmblem}[1][0.85cm]{%
+  \begin{tikzpicture}[baseline=-0.1ex]
+    \draw[AbAccent, line width=1.2pt] (0,0) circle (#1*0.45);
+    \draw[AbInk, line width=0.5pt, dashed] (0,0) circle (#1*0.34);
+    \fill[AbAccent] (0, #1*0.45) circle (#1*0.05);
+  \end{tikzpicture}%
+}
+
+\newcommand{\logoPlaceholder}[2]{%
+  \begin{tikzpicture}[baseline=(b.base)]
+    \node[
+      draw=AbMuted,
+      dashed,
+      fill=AbCard,
+      rounded corners=2pt,
+      inner xsep=8pt,
+      inner ysep=5pt,
+      align=center,
+      font=\fontsize{6.8}{8}\selectfont\color{AbMuted}
+    ] (b) {\textbf{\color{AbInk}#1}\\{\fontsize{5.8}{7}\selectfont [PLACEHOLDER: #2]}};
+  \end{tikzpicture}%
+}
+
+\begin{document}
+
+% ── SLIDE 1: TITLE ─────────────────────────────────────────────────────────────
+\begin{frame}[plain]
+  \vspace*{0.25cm}
+  \eyebrow{Submitted to FITT × Microsoft AI Hackathon · Unnati AI 2.0}
+  \vspace{0.3cm}
+  {\displayserif\fontsize{48}{50}\selectfont\color{AbInk}\projname\par}
+  \vspace{0.1cm}
+  {\fontsize{17}{20}\selectfont\color{AbAccent}\projdevanagari\par}
+  \vspace{0.3cm}
+  {\fontsize{14}{19}\selectfont\color{AbInk}\tagline\par}
+  \vspace{0.18cm}
+  \begin{minipage}{0.84\linewidth}
+    {\fontsize{9.5}{14}\selectfont\color{AbMuted}\oneliner\par}
+  \end{minipage}
+
+  \vfill
+  \hairline
+  \vspace{0.22cm}
+  \begin{columns}[c]
+    \begin{column}{0.68\linewidth}
+      \teamEmblem[0.7cm]\hspace{0.35cm}%
+      \logoPlaceholder{FITT, IIT Delhi}{Official Logo}\hspace{0.35cm}%
+      \logoPlaceholder{Unnati AI 2.0}{Official Logo}
+      \vspace{0.18cm}
+      {\fontsize{7.5}{10}\selectfont\color{AbMuted}Delivered by FITT, IIT Delhi in partnership with Microsoft · Theme: \eventtheme\par}
+    \end{column}
+    \begin{column}{0.30\linewidth}
+      \raggedleft
+      {\fontsize{8.5}{12}\selectfont\color{AbInk}\textbf{Team:} Rashmi, Shardul, Shalini\par}
+      {\fontsize{7.5}{11}\selectfont\color{AbMuted}On-site Finale: 16–18 Dec 2026\par}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+\end{frame}
+
+% ── SLIDE 2: WHY THE NAME ──────────────────────────────────────────────────────
+\begin{frame}{Why the name: \projname}
+  \eyebrow{Meaning \& Origin}
+  \vspace{0.18cm}
+  \begin{columns}[c]
+    \begin{column}{0.32\linewidth}
+      \centering
+      \begin{tikzpicture}
+        \draw[AbLine, line width=0.8pt] (0,0) circle (1.72cm);
+        \draw[AbAccent, line width=1.8pt] (0,0) circle (1.48cm);
+        \fill[AbAccent] (0, 1.48cm) circle (3pt);
+        \node[font=\fontsize{19}{22}\selectfont\color{AbAccent}] at (0, 0.28cm) {\projdevanagari};
+        \node[font=\displayserif\fontsize{19}{22}\selectfont\color{AbInk}] at (0, -0.3cm) {\projname};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.64\linewidth}
+      {\displayserif\fontsize{16}{21}\selectfont\color{AbInk}
+        ``\signatureline''\par}
+      \vspace{0.3cm}
+      \hairline
+      \vspace{0.22cm}
+      {\fontsize{8.8}{13}\selectfont\color{AbMuted}
+        In Kālidāsa's classical play \textit{Abhijñānaśākuntalam} (\playdevanagari), recognition hinges on a signet ring—an \textit{abhijñāna}. Our product turns a worker's own voice into that verifiable token.\par}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── SLIDE 3: PROBLEM (HUMAN STORY FIRST) ───────────────────────────────────────
+\begin{frame}{The human gap: real craft, zero paper proof}
+  \eyebrow{01 · Problem}
+  \vspace{0.15cm}
+  \begin{columns}[T]
+    \begin{column}{0.31\linewidth}
+      \abCard[\linewidth]{
+        {\chipAccent{Meena · Tailor}}\\[5pt]
+        {\fontsize{8.5}{12.5}\selectfont\color{AbInk}Stitches bespoke suits and bridal blouses from home for 8 years, yet has no credential when seeking boutique credit or formal orders.}
+      }
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \abCard[\linewidth]{
+        {\chipAccent{Ramesh · Mason}}\\[5pt]
+        {\fontsize{8.5}{12.5}\selectfont\color{AbInk}Reads site levels and mixes mortar across cities, yet starts as an unverified daily-wage labourer at every new contractor gate.}
+      }
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \abCard[\linewidth]{
+        {\chipAccent{Iqbal · Rider}}\\[5pt]
+        {\fontsize{8.5}{12.5}\selectfont\color{AbInk}Knows COD handling and hub sorting, yet faces route automation without knowing which tasks remain valuable or how to move indoors.}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.25cm}
+  \abCard[\linewidth]{
+    {\fontsize{8.8}{12.8}\selectfont\color{AbInk}\textbf{Core barrier:} Existing skilling and job tools assume English literacy, desktop forms, and static degrees—while offering zero task-level clarity on how AI changes informal work.}
+  }
+\end{frame}
+
+% ── SLIDE 4: SCALE (VERIFIED NUMBERS ONLY) ─────────────────────────────────────
+\begin{frame}{Scale of informality in India (verified MoSPI PLFS data)}
+  \eyebrow{01 · Scale}
+  \begin{columns}[c]
+    \begin{column}{0.59\linewidth}
+      \includegraphics[width=\linewidth]{../shared/figures/plfs_scale.pdf}
+    \end{column}
+    \begin{column}{0.38\linewidth}
+      \abCard[\linewidth]{
+        {\fontsize{8.8}{12.5}\selectfont\color{AbInk}\textbf{Key Verified Facts}}\\[4pt]
+        {\fontsize{8}{11.8}\selectfont\color{AbMuted}
+        \begin{itemize}
+          \item \textbf{74.3\%} non-agri workers are in the informal sector (2022–23).
+          \item \textbf{58.4\%} of the workforce is self-employed (2023–24).
+          \item \textbf{58.2\%} of regular non-agri workers lack a written contract (2023–24).
+          \item \textbf{[VERIFY]} Share of informal workers holding formal NSQF certificates.
+        \end{itemize}}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── SLIDE 5: WHO IS LEFT OUT ───────────────────────────────────────────────────
+\begin{frame}{Who is left out by current AI \& skilling tools}
+  \eyebrow{02 · Inclusion Angle}
+  \vspace{0.12cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\linewidth}
+      \abCard[\linewidth]{
+        {\displayserif\fontsize{15}{18}\selectfont Low-literacy workers}\\[3pt]
+        {\fontsize{8.2}{12}\selectfont\color{AbMuted}Blocked by multi-page web forms and text CVs.}\\[3pt]
+        {\fontsize{8.2}{12}\selectfont\color{AbAccent}\textbf{Our answer:} 45-second voice account + icon confirmation.}
+      }
+      \vspace{0.18cm}
+      \abCard[\linewidth]{
+        {\displayserif\fontsize{15}{18}\selectfont Home-based women workers}\\[3pt]
+        {\fontsize{8.2}{12}\selectfont\color{AbMuted}Piece-rate tailoring and caregiving stay unrecorded (~61\% of women non-agri workers in informal enterprises).}\\[3pt]
+        {\fontsize{8.2}{12}\selectfont\color{AbAccent}\textbf{Our answer:} Recognises home craft as NCO/NSQF skills.}
+      }
+    \end{column}
+    \begin{column}{0.48\linewidth}
+      \abCard[\linewidth]{
+        {\displayserif\fontsize{15}{18}\selectfont Vernacular speakers}\\[3pt]
+        {\fontsize{8.2}{12}\selectfont\color{AbMuted}Describe tools and work in Hindi idioms, not corporate HR words.}\\[3pt]
+        {\fontsize{8.2}{12}\selectfont\color{AbAccent}\textbf{Our answer:} Bilingual \texttt{hi-IN} / \texttt{en-IN} speech grounded in NCO-2015.}
+      }
+      \vspace{0.18cm}
+      \abCard[\linewidth]{
+        {\displayserif\fontsize{15}{18}\selectfont Persons with disabilities}\\[3pt]
+        {\fontsize{8.2}{12}\selectfont\color{AbMuted}Screen-heavy portals hinder non-visual or motor-restricted workflows.}\\[3pt]
+        {\fontsize{8.2}{12}\selectfont\color{AbAccent}\textbf{Our answer:} Voice input, audio TTS guidance, AA contrast, keyboard nav.}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── SLIDE 6: SOLUTION OVERVIEW ─────────────────────────────────────────────────
+\begin{frame}{Solution: spoken work to verified recognition}
+  \eyebrow{03 · Solution Overview}
+  \vspace{0.35cm}
+  \begin{tikzpicture}[node distance=0.35cm]
+    \foreach \num/\title/\desc [count=\i from 0] in {
+      1/Voice Input/Hindi + English Web Speech,
+      2/Skill Extractor/Curated NCO/NSQF JSON,
+      3/Task Exposure/Safe · Augmented · At Risk,
+      4/Reskilling Path/2–3 roles + audio guide,
+      5/Skill Card/QR-signed portable JSON,
+      6/Employer Fix/Skills-first JD rewriter
+    } {
+      \pgfmathsetmacro{\x}{\i * 2.15}
+      \node[
+        draw=AbLine,
+        fill=AbCard,
+        rounded corners=3pt,
+        minimum width=1.95cm,
+        minimum height=3.3cm,
+        align=center,
+        text width=1.75cm
+      ] (n\i) at (\x, 0) {
+        {\fontsize{8}{10}\selectfont\bfseries\color{AbAccent}0\num}\\[6pt]
+        {\fontsize{9.5}{12}\selectfont\bfseries\color{AbInk}\title}\\[8pt]
+        {\fontsize{7.5}{10.5}\selectfont\color{AbMuted}\desc}
+      };
+      \ifnum\i>0
+        \pgfmathtruncatemacro{\prev}{\i-1}
+        \draw[->, AbAccent, line width=0.9pt] (n\prev.east) -- (n\i.west);
+      \fi
+    }
+  \end{tikzpicture}
+  \vspace{0.45cm}
+  \abCard[\linewidth]{
+    {\fontsize{9}{13.5}\selectfont\color{AbInk}\textbf{Zero model training required:} Grounded deterministic taxonomy lookup + structured JSON LLM agents + human-in-the-loop confirmation by the worker.}
+  }
+\end{frame}
+
+% ── SLIDE 7: USER JOURNEY STORYBOARD ───────────────────────────────────────────
+\begin{frame}{User journey storyboard: Meena the tailor (Illustrative)}
+  \eyebrow{03 · Storyboard}\hfill\illustrativeBadge\par
+  \vspace{0.3cm}
+  \begin{columns}[T]
+    \begin{column}{0.23\linewidth}
+      \abCard[\linewidth]{
+        {\fontsize{8}{10}\selectfont\bfseries\color{AbAccent}1. SPEAK (45s)}\\[5pt]
+        {\fontsize{8}{11.5}\selectfont\color{AbInk}Meena taps the mic and describes blouse cutting, naap taking, and WhatsApp quotes in Hindi.}
+      }
+    \end{column}
+    \begin{column}{0.23\linewidth}
+      \abCard[\linewidth]{
+        {\fontsize{8}{10}\selectfont\bfseries\color{AbAccent}2. CONFIRM}\\[5pt]
+        {\fontsize{8}{11.5}\selectfont\color{AbInk}She reviews 4 NCO-mapped skills in plain Hindi/English and toggles approval.}
+      }
+    \end{column}
+    \begin{column}{0.23\linewidth}
+      \abCard[\linewidth]{
+        {\fontsize{8}{10}\selectfont\bfseries\color{AbAccent}3. LISTEN}\\[5pt]
+        {\fontsize{8}{11.5}\selectfont\color{AbInk}Audio playback explains why stitching stays \textbf{\color{AbSafe}Safe} and photo quoting is \textbf{\color{AbAugmented}Augmented}.}
+      }
+    \end{column}
+    \begin{column}{0.23\linewidth}
+      \abCard[\linewidth]{
+        {\fontsize{8}{10}\selectfont\bfseries\color{AbAccent}4. PROVE}\\[5pt]
+        {\fontsize{8}{11.5}\selectfont\color{AbInk}She shares her QR Skill Card with a boutique employer or micro-credit lender.}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.18cm}
+  \abCard[\linewidth]{
+    {\fontsize{8.2}{12}\selectfont\color{AbMuted}\textbf{Sample transcript (Illustrative):} ``Main ghar se ladies suits aur blouse silti hoon. Naap leti hoon, paper pe design banati hoon, aur WhatsApp pe customers ko photo bhej kar daam batati hoon.''}
+  }
+\end{frame}
+
+% ── SLIDE 8: VOICE-FIRST UX ────────────────────────────────────────────────────
+\begin{frame}{Voice-first UX: designed for noisy shops and low bandwidth}
+  \eyebrow{03 · Voice UX}
+  \begin{columns}[T]
+    \begin{column}{0.48\linewidth}
+      \abCard[\linewidth]{
+        {\displayserif\fontsize{16}{19}\selectfont Input without typing}\\[6pt]
+        {\fontsize{8.8}{13}\selectfont\color{AbMuted}
+        \begin{itemize}
+          \item Browser Web Speech API (\texttt{hi-IN} \& \texttt{en-IN}) runs with zero app install.
+          \item Live editable transcript lets workers or community facilitators fix dialect words.
+          \item Graceful fallback when mic permissions or browser speech APIs are absent.
+        \end{itemize}}
+      }
+    \end{column}
+    \begin{column}{0.48\linewidth}
+      \abCard[\linewidth]{
+        {\displayserif\fontsize{16}{19}\selectfont Output without reading}\\[6pt]
+        {\fontsize{8.8}{13}\selectfont\color{AbMuted}
+        \begin{itemize}
+          \item Every reskilling plan includes a one-tap ``Listen'' button via SpeechSynthesis.
+          \item Short, non-technical sentences avoid jargon like ``generative model'' or ``automation index''.
+          \item Colour + icon + plain-text labels ensure accessibility without relying on colour alone.
+        \end{itemize}}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── SLIDE 9: SKILL EXTRACTOR DETAILS ───────────────────────────────────────────
+\begin{frame}{Skill Extractor agent: grounded, not hallucinated}
+  \eyebrow{03 · Pipeline Step 2}
+  \begin{columns}[c]
+    \begin{column}{0.52\linewidth}
+      \abCard[\linewidth]{
+        {\fontsize{9}{13.5}\selectfont\color{AbInk}\textbf{How extraction stays reliable:}}\\[6pt]
+        {\fontsize{8.5}{13}\selectfont\color{AbMuted}
+        \begin{enumerate}
+          \item Worker speech is passed alongside a curated \textbf{NCO-2015 / NSQF JSON taxonomy}.
+          \item Server-side LiteLLM enforces a strict \textbf{JSON Schema} validated by Zod.
+          \item Prompt forbids inferring caste, religion, age, gender, or disability.
+          \item Worker explicitly confirms or removes each extracted skill before signing.
+        \end{enumerate}}
+      }
+    \end{column}
+    \begin{column}{0.44\linewidth}
+      \abCard[\linewidth]{
+        {\fontsize{8.2}{11.5}\selectfont\ttfamily\color{AbInk}
+        \{\\
+        \ \ "occupation": "Tailor \& Apparel Maker",\\
+        \ \ "ncoCode": "7531.0100",\\
+        \ \ "nsqfLevel": 3,\\
+        \ \ "confirmedSkills": [\\
+        \ \ \ \ "Custom body measurement",\\
+        \ \ \ \ "Pattern drafting",\\
+        \ \ \ \ "Blouse stitching \& piping"\\
+        \ \ ]\\
+        \}}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── SLIDE 10: TASK EXPOSURE METHOD & RUBRIC ────────────────────────────────────
+\begin{frame}{Task Exposure agent: scoring tasks, not whole jobs}
+  \eyebrow{04 · Exposure Rubric}\hfill\illustrativeBadge\par
+  \vspace{0.1cm}
+  \begin{columns}[T]
+    \begin{column}{0.31\linewidth}
+      \abCard[\linewidth]{\chipSafe{SAFE}\\[3pt]{\fontsize{7.4}{10.2}\selectfont\color{AbMuted}Tactile craft, physical sites, and human care.}}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \abCard[\linewidth]{\chipAugmented{AUGMENTED}\\[3pt]{\fontsize{7.4}{10.2}\selectfont\color{AbMuted}Human core boosted by voice billing or calculators.}}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \abCard[\linewidth]{\chipAtRisk{AT RISK}\\[3pt]{\fontsize{7.4}{10.2}\selectfont\color{AbMuted}Paper slips, manual ledgers, or stop dispatch.}}
+    \end{column}
+  \end{columns}
+  \vspace{0.16cm}
+  {\fontsize{7.1}{9.4}\selectfont
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.3cm} l >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Meena's Task (Illustrative)} & \textbf{Label} & \textbf{One-Line Transparent Reason} \\
+    \midrule
+    \meenataskrows
+    \bottomrule
+  \end{tabularx}}
+\end{frame}
+
+% ── SLIDE 11: TASK EXPOSURE ACROSS 5 TRADES ────────────────────────────────────
+\begin{frame}{Task-level patterns across 5 informal trades (Illustrative)}
+  \eyebrow{04 · Cross-Trade Comparison}\hfill\illustrativeBadge\par
+  \begin{columns}[c]
+    \begin{column}{0.66\linewidth}
+      \includegraphics[width=\linewidth]{../shared/figures/task_exposure_illustrative.pdf}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \abCard[\linewidth]{
+        {\fontsize{8.8}{13}\selectfont\color{AbInk}\textbf{Why task resolution matters:}}\\[6pt]
+        {\fontsize{8.2}{12.5}\selectfont\color{AbMuted}
+        Even in delivery or kirana work where routine logging is At Risk, interpersonal handoff and physical judgement stay Safe—guiding targeted upskilling rather than panic.}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── SLIDE 12: RESKILLING PATH ──────────────────────────────────────────────────
+\begin{frame}{Reskilling Path agent: practical adjacent steps}
+  \eyebrow{04 · Reskilling}
+  \vspace{0.2cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\linewidth}
+      \abCard[\linewidth]{
+        {\fontsize{8}{10}\selectfont\bfseries\color{AbAccent}ADJACENT HIGHER-VALUE ROLES (ILLUSTRATIVE)}\\[6pt]
+        {\fontsize{8.8}{13}\selectfont\color{AbInk}\textbf{Tailor (L3) $\rightarrow$ Boutique Sample Master (L4)}}\\[2pt]
+        {\fontsize{8.2}{12}\selectfont\color{AbMuted}Add digital sizing sheets and capsule costing.}\\[8pt]
+        {\fontsize{8.8}{13}\selectfont\color{AbInk}\textbf{Mason (L3) $\rightarrow$ Waterproofing Specialist (L4)}}\\[2pt]
+        {\fontsize{8.2}{12}\selectfont\color{AbMuted}Add chemical mix ratios and voice material quotes.}\\[8pt]
+        {\fontsize{8.8}{13}\selectfont\color{AbInk}\textbf{Domestic Aide (L3) $\rightarrow$ Geriatric Care Aide (L4)}}\\[2pt]
+        {\fontsize{8.2}{12}\selectfont\color{AbMuted}Formalise vitals logging and dietary hygiene.}
+      }
+    \end{column}
+    \begin{column}{0.48\linewidth}
+      \abCard[\linewidth]{
+        {\fontsize{8}{10}\selectfont\bfseries\color{AbAccent}MICRO-LEARNING DELIVERY}\\[6pt]
+        {\fontsize{8.8}{13.5}\selectfont\color{AbMuted}
+        \begin{itemize}
+          \item Scoped to a \textbf{3-week practical plan} built around tools the worker already owns (smartphone, WhatsApp, voice notes).
+          \item Delivered in short Hindi/English sentences with \textbf{one-tap audio playback}.
+          \item Avoids sending workers into multi-month classroom courses they cannot afford to attend.
+        \end{itemize}}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── SLIDE 13: SKILL CARD + VERIFICATION FLOW ───────────────────────────────────
+\begin{frame}{Skill Card: portable, worker-confirmed, QR-verifiable}
+  \eyebrow{06 · Credential \& Verification}\hfill\illustrativeBadge\par
+  \begin{columns}[c]
+    \begin{column}{0.54\linewidth}
+      % TikZ Skill Card mockup
+      \begin{tikzpicture}
+        \node[draw=AbLine, fill=AbCard, rounded corners=4pt, minimum width=7.2cm, minimum height=4.4cm] (card) {};
+        \node[anchor=north west, font=\fontsize{7.5}{9}\selectfont\bfseries\color{AbAccent}] at ([xshift=12pt,yshift=-10pt]card.north west) {ABHIJÑĀNA · ILLUSTRATIVE CREDENTIAL};
+        \node[anchor=north east, font=\fontsize{7.5}{9}\selectfont\ttfamily\color{AbMuted}] at ([xshift=-12pt,yshift=-10pt]card.north east) {ABH-2026-IN-0419};
+        \node[anchor=north west, font=\displayserif\fontsize{20}{22}\selectfont\color{AbInk}] at ([xshift=12pt,yshift=-26pt]card.north west) {Meena Devi};
+        \node[anchor=north west, font=\fontsize{8}{10}\selectfont\color{AbMuted}] at ([xshift=12pt,yshift=-49pt]card.north west) {Tailor \& Apparel Maker · NCO 7531.0100 · NSQF L3};
+        \draw[AbLine] ([xshift=12pt,yshift=-66pt]card.north west) -- ([xshift=-12pt,yshift=-66pt]card.north east);
+        \node[anchor=north west, text width=4.4cm, font=\fontsize{7.8}{11}\selectfont\color{AbInk}] at ([xshift=12pt,yshift=-74pt]card.north west) {
+          \faCheckCircle[regular]\ Custom measurement \& pattern drafting\\
+          \faCheckCircle[regular]\ Ladies' suit \& blouse stitching\\
+          \faCheckCircle[regular]\ Digital photo quoting
+        };
+        \node[anchor=south east] at ([xshift=-14pt,yshift=14pt]card.south east) {\qrcode[height=1.5cm]{\liveurl/verify?id=ABH-2026-IN-0419}};
+        \node[anchor=south west, font=\fontsize{7}{9}\selectfont\color{AbMuted}] at ([xshift=12pt,yshift=10pt]card.south west) {Confirmed by worker · Revocable token};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.43\linewidth}
+      \abCard[\linewidth]{
+        {\fontsize{9}{13}\selectfont\color{AbInk}\textbf{Verification Flow:}}\\[6pt]
+        {\fontsize{8.3}{12.5}\selectfont\color{AbMuted}
+        \begin{enumerate}
+          \item Worker approves extracted skills.
+          \item Backend hashes \& signs canonical JSON payload.
+          \item QR links to \texttt{/verify?id=...} showing confirmed skills, NCO code, consent scope, and digest.
+          \item Worker can delete or revoke at any time.
+        \end{enumerate}}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── SLIDE 14: EMPLOYER MODULE ──────────────────────────────────────────────────
+\begin{frame}{Employer module: removing bias from job posts}
+  \eyebrow{07 · Demand-Side Fix}\hfill\illustrativeBadge\par
+  \begin{columns}[T]
+    \begin{column}{0.48\linewidth}
+      \abCard[\linewidth]{
+        \chipAtRisk{BEFORE · EXCLUSIONARY POST}\\[6pt]
+        {\fontsize{8.6}{12.5}\selectfont\color{AbMuted}``Looking for \textbf{\color{AbAtRisk}young male} candidate (20–28), \textbf{\color{AbAtRisk}minimum Graduate pass} with \textbf{\color{AbAtRisk}fluent English} for boutique coordination and sample pickup. Must write \textbf{\color{AbAtRisk}daily Excel reports}.''}\\[8pt]
+        {\fontsize{7.8}{11}\selectfont\color{AbAtRisk}Flags: Gender/age gate, degree inflation, English language gate, rigid software gate.}
+      }
+    \end{column}
+    \begin{column}{0.48\linewidth}
+      \abCard[\linewidth]{
+        \chipSafe{AFTER · SKILLS-FIRST REWRITE}\\[6pt]
+        {\fontsize{8.6}{12.5}\selectfont\color{AbInk}``Welcoming experienced apparel or logistics workers (all genders). Core needs: measurement checks or local two-wheeler route knowledge, Hindi/local communication, and mobile photo/voice updates. \textbf{No degree required; Abhijñāna Skill Cards accepted.}''}\\[6pt]
+        {\fontsize{7.8}{11}\selectfont\color{AbSafe}Broadens candidate pool while preserving true task requirements.}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── SLIDE 15: ARCHITECTURE DIAGRAM (TIKZ) ──────────────────────────────────────
+\begin{frame}{System architecture (end-to-end pipeline)}
+  \eyebrow{05 · Architecture}
+  \vspace{0.25cm}
+  \centering
+  \begin{tikzpicture}[
+    box/.style={draw=AbLine, fill=AbCard, rounded corners=3pt, minimum width=2.45cm, minimum height=1.25cm, align=center, font=\fontsize{7.8}{10}\selectfont},
+    sub/.style={draw=AbAccent!60, fill=AbAccentBg, rounded corners=3pt, minimum width=2.45cm, minimum height=0.95cm, align=center, font=\fontsize{7.5}{9.5}\selectfont}
+  ]
+    \node[box] (web) at (0, 2.0) {\textbf{Browser Client}\\Next.js · Web Speech\\TTS Audio};
+    \node[box] (api) at (3.5, 2.0) {\textbf{API Gateway}\\POST /api/analyze\\Zod + Rate Limit};
+    \node[box] (llm) at (7.0, 2.0) {\textbf{LiteLLM Agents}\\Extractor · Exposure\\Reskilling · JD Fix};
+    \node[box] (card) at (10.5, 2.0) {\textbf{Skill Card}\\Signed JSON\\QR /verify};
+
+    \node[sub] (tax) at (7.0, 0) {\textbf{Curated Grounding}\\NCO-2015 / NSQF\\JSON Taxonomy};
+    \node[sub] (hitl) at (3.5, 0) {\textbf{Worker Gate}\\Confirm / Edit Skills\\Explicit Consent};
+
+    \draw[->, AbInk, line width=0.8pt] (web) -- (api);
+    \draw[->, AbInk, line width=0.8pt] (api) -- (llm);
+    \draw[->, AbInk, line width=0.8pt] (llm) -- (card);
+    \draw[->, AbAccent, line width=0.8pt] (tax) -- (llm);
+    \draw[<->, AbAccent, line width=0.8pt] (hitl) -- (api);
+  \end{tikzpicture}
+  \vspace{0.35cm}
+  \abCard[\linewidth]{
+    {\fontsize{8.5}{12}\selectfont\color{AbMuted}\textbf{Resilience:} If LiteLLM keys are absent or time out (20s cap), \texttt{/api/analyze} falls back gracefully to deterministic NCO/NSQF taxonomy matching so workers never hit a dead end.}
+  }
+\end{frame}
+
+% ── SLIDE 16: DATA FLOW & PRIVACY DIAGRAM ──────────────────────────────────────
+\begin{frame}{Data flow \& privacy boundary}
+  \eyebrow{05 · Privacy by Design}
+  \vspace{0.25cm}
+  \centering
+  \begin{tikzpicture}
+    \draw[AbLine, dashed, rounded corners=4pt, fill=AbCard] (-0.4,-0.8) rectangle (4.3,2.3);
+    \node[anchor=north west, font=\fontsize{7}{9}\selectfont\bfseries\color{AbAccent}] at (-0.25, 2.18) {ON DEVICE (BROWSER)};
+    \node[draw=AbLine, fill=AbBg, rounded corners=2pt, align=center, text width=3.8cm, font=\fontsize{7.8}{10.5}\selectfont] at (1.95, 1.15) {Raw audio processed by Web Speech; not persisted on server};
+    \node[draw=AbLine, fill=AbBg, rounded corners=2pt, align=center, text width=3.8cm, font=\fontsize{7.8}{10.5}\selectfont] at (1.95, -0.05) {Worker edits transcript \& approves skills before signing};
+
+    \draw[AbLine, rounded corners=4pt, fill=AbCard] (5.1,-0.8) rectangle (12.2,2.3);
+    \node[anchor=north west, font=\fontsize{7}{9}\selectfont\bfseries\color{AbSafe}] at (5.25, 2.18) {MINIMAL SERVER BOUNDARY};
+    \node[draw=AbLine, fill=AbBg, rounded corners=2pt, align=center, text width=3.0cm, font=\fontsize{7.8}{10.5}\selectfont] at (6.9, 0.6) {Stateless LiteLLM call (800 char max, no PII required)};
+    \node[draw=AbLine, fill=AbBg, rounded corners=2pt, align=center, text width=3.0cm, font=\fontsize{7.8}{10.5}\selectfont] at (10.4, 0.6) {Signed JSON token only; worker holds delete/revoke control};
+
+    \draw[->, AbAccent, line width=0.9pt] (4.3, 0.6) -- (5.1, 0.6);
+    \draw[->, AbInk, line width=0.8pt] (8.55, 0.6) -- (8.8, 0.6);
+  \end{tikzpicture}
+\end{frame}
+
+% ── SLIDE 17: TECH STACK ───────────────────────────────────────────────────────
+\begin{frame}{Technology stack}
+  \eyebrow{05 · Stack}
+  \vspace{0.2cm}
+  {\fontsize{8.3}{12}\selectfont
+  \begin{tabularx}{\linewidth}{p{3.6cm} X}
+    \toprule
+    \textbf{Layer} & \textbf{Choice \& Rationale} \\
+    \midrule
+    Frontend \& Motion & Next.js (App Router), TypeScript, Tailwind CSS, GSAP + Lenis (respects reduced motion) \\
+    Voice \& Audio & Web Speech API (\texttt{hi-IN}, \texttt{en-IN}) + browser SpeechSynthesis audio guide \\
+    AI Agents & Server-side LiteLLM (OpenAI-compatible) + strict Zod JSON schema + 20s timeout \\
+    Occupation Taxonomy & Curated NCO-2015 / NSQF JSON grounding (zero model fine-tuning) \\
+    Verification & Signed JSON Skill Card + QR resolver (\texttt{/verify}) \\
+    Documentation & Single \texttt{content.json} $\rightarrow$ XeLaTeX Beamer deck, A4 report, Matplotlib vector PDFs \\
+    \bottomrule
+  \end{tabularx}}
+\end{frame}
+
+% ── SLIDE 18: TAXONOMY SAMPLE TABLE ────────────────────────────────────────────
+\begin{frame}{Curated NCO-2015 / NSQF occupation taxonomy (Sample)}
+  \eyebrow{05 · Grounding Data}
+  \vspace{0.08cm}
+  {\fontsize{6.6}{8.6}\selectfont
+  \renewcommand{\arraystretch}{1.02}
+  \begin{tabularx}{\linewidth}{l l p{2.9cm} X p{3.2cm}}
+    \toprule
+    \textbf{NCO Code} & \textbf{NSQF} & \textbf{Occupation} & \textbf{Core Tasks} & \textbf{Adjacent Upward Role} \\
+    \midrule
+    \taxonomyrows
+    \bottomrule
+  \end{tabularx}}
+\end{frame}
+
+% ── SLIDE 19: EVALUATION PLAN ──────────────────────────────────────────────────
+\begin{frame}{Evaluation plan: accuracy, bias, and comprehension}
+  \eyebrow{08 · Rigorous Validation}
+  \vspace{0.2cm}
+  \begin{columns}[T]
+    \begin{column}{0.31\linewidth}
+      \abCard[\linewidth]{
+        {\chipAccent{1. Extraction Accuracy}}\\[6pt]
+        {\fontsize{8.3}{12}\selectfont\color{AbMuted}Benchmark extracted skills and NCO codes against human-annotated Hindi \& English transcripts across 5 trades (precision / recall).}
+      }
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \abCard[\linewidth]{
+        {\chipAccent{2. Subgroup Bias Audit}}\\[6pt]
+        {\fontsize{8.3}{12}\selectfont\color{AbMuted}Run paired-transcript tests varying gender markers, Hindi dialects, and home vs. outdoor settings to verify score parity.}
+      }
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \abCard[\linewidth]{
+        {\chipAccent{3. Worker Comprehension}}\\[6pt]
+        {\fontsize{8.3}{12}\selectfont\color{AbMuted}Measure whether low-literacy participants accurately recall their Safe / Augmented / At-Risk steps after audio playback.}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.35cm}
+  \abCard[\linewidth]{
+    {\fontsize{8.5}{12.5}\selectfont\color{AbInk}\textbf{Honesty commitment:} We report zero fabricated evaluation scores prior to fieldwork; all pilot numbers will be logged openly.}
+  }
+\end{frame}
+
+% ── SLIDE 20: IMPACT METRICS CHART ─────────────────────────────────────────────
+\begin{frame}{Impact metrics to measure in pilot}
+  \eyebrow{08 · Measurement Framework}
+  \centering
+  \includegraphics[width=0.76\linewidth]{../shared/figures/impact_framework.pdf}
+\end{frame}
+
+% ── SLIDE 21: COMPETITIVE LANDSCAPE MATRIX ─────────────────────────────────────
+\begin{frame}{Competitive landscape}
+  \eyebrow{08 · Differentiation}
+  \vspace{0.2cm}
+  {\fontsize{8.2}{11.5}\selectfont
+  \begin{tabularx}{\linewidth}{p{3.4cm} X X X X}
+    \toprule
+    \textbf{Approach} & \textbf{Voice-First} & \textbf{Task Exposure} & \textbf{Verifiable Proof} & \textbf{Employer Bias Fix} \\
+    \midrule
+    \competitiverows
+    \bottomrule
+  \end{tabularx}}
+\end{frame}
+
+% ── SLIDE 22: RESPONSIBLE AI ───────────────────────────────────────────────────
+\begin{frame}{Responsible AI: six non-negotiable guardrails}
+  \eyebrow{09 · Ethics \& Safety}
+  \vspace{0.2cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\linewidth}
+      \abCard[\linewidth]{
+        {\fontsize{9}{13}\selectfont\bfseries Explicit, revocable consent}\\[3pt]
+        {\fontsize{8.2}{11.8}\selectfont\color{AbMuted}No profile or QR credential created without clear worker opt-in.}
+      }\vspace{0.25cm}
+      \abCard[\linewidth]{
+        {\fontsize{9}{13}\selectfont\bfseries Deletable data by design}\\[3pt]
+        {\fontsize{8.2}{11.8}\selectfont\color{AbMuted}Workers can erase transcripts and deactivate their QR link anytime.}
+      }\vspace{0.25cm}
+      \abCard[\linewidth]{
+        {\fontsize{9}{13}\selectfont\bfseries Human-in-the-loop confirmation}\\[3pt]
+        {\fontsize{8.2}{11.8}\selectfont\color{AbMuted}AI only proposes; the worker approves or edits every skill.}
+      }
+    \end{column}
+    \begin{column}{0.48\linewidth}
+      \abCard[\linewidth]{
+        {\fontsize{9}{13}\selectfont\bfseries Gender, dialect \& trade audits}\\[3pt]
+        {\fontsize{8.2}{11.8}\selectfont\color{AbMuted}Test parity across home-based women workers and regional accents.}
+      }\vspace{0.25cm}
+      \abCard[\linewidth]{
+        {\fontsize{9}{13}\selectfont\bfseries Transparent ``why'' on every label}\\[3pt]
+        {\fontsize{8.2}{11.8}\selectfont\color{AbMuted}Every Safe / Augmented / At-Risk tag explains its reasoning.}
+      }\vspace{0.25cm}
+      \abCard[\linewidth]{
+        {\fontsize{9}{13}\selectfont\bfseries Zero sensitive-attribute inference}\\[3pt]
+        {\fontsize{8.2}{11.8}\selectfont\color{AbMuted}Schemas forbid inferring caste, religion, age, or disability.}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── SLIDE 23: RISKS & MITIGATIONS ──────────────────────────────────────────────
+\begin{frame}{Risks \& mitigations}
+  \eyebrow{09 · Engineering Realism}
+  \vspace{0.2cm}
+  {\fontsize{8.2}{12}\selectfont
+  \begin{tabularx}{\linewidth}{p{4.3cm} X}
+    \toprule
+    \textbf{Risk} & \textbf{Mitigation} \\
+    \midrule
+    Dialect \& background-noise ASR errors & Editable bilingual transcript + mandatory worker skill confirmation. \\
+    LLM hallucinating unpossessed skills & Strict NCO/NSQF JSON taxonomy grounding + Zod validation + worker approval. \\
+    Employer scepticism of self-declared skills & Separate self-declared work notes from verified proof metadata and consent scope. \\
+    Low-bandwidth / mid-phone drops & Lean JS bundle, compact JSON, graceful fallback to local taxonomy matching. \\
+    Anxiety from ``At Risk'' task labels & Highlight Safe human strengths first and pair every risk with audio reskilling steps. \\
+    \bottomrule
+  \end{tabularx}}
+\end{frame}
+
+% ── SLIDE 24: 3-DAY ON-SITE PLAN (GANTT IN TIKZ) ───────────────────────────────
+\begin{frame}{3-day on-site build plan (16–18 Dec 2026, IIT Delhi)}
+  \eyebrow{10 · Hackathon Execution}
+  \vspace{0.2cm}
+  \centering
+  \begin{tikzpicture}[xscale=1.04, yscale=0.64]
+    % Grid headers
+    \node[font=\fontsize{8}{10}\selectfont\bfseries\color{AbInk}] at (1.5, 5.4) {Day 1 · 16 Dec};
+    \node[font=\fontsize{8}{10}\selectfont\bfseries\color{AbInk}] at (4.5, 5.4) {Day 2 · 17 Dec};
+    \node[font=\fontsize{8}{10}\selectfont\bfseries\color{AbInk}] at (7.5, 5.4) {Day 3 · 18 Dec};
+    \draw[AbLine] (0, 5.0) -- (9, 5.0);
+    \draw[AbLine, dashed] (3, 0) -- (3, 5.2);
+    \draw[AbLine, dashed] (6, 0) -- (6, 5.2);
+
+    % Tasks
+    \node[anchor=east, font=\fontsize{8}{10}\selectfont\color{AbInk}] at (-0.15, 4.2) {NCO/NSQF Taxonomy};
+    \fill[AbAccent, rounded corners=2pt] (0.1, 3.95) rectangle (2.6, 4.45);
+
+    \node[anchor=east, font=\fontsize{8}{10}\selectfont\color{AbInk}] at (-0.15, 3.2) {Voice + /api/analyze};
+    \fill[AbInk, rounded corners=2pt] (0.8, 2.95) rectangle (3.5, 3.45);
+
+    \node[anchor=east, font=\fontsize{8}{10}\selectfont\color{AbInk}] at (-0.15, 2.2) {TTS + QR Skill Card};
+    \fill[AbSafe, rounded corners=2pt] (3.1, 1.95) rectangle (5.8, 2.45);
+
+    \node[anchor=east, font=\fontsize{8}{10}\selectfont\color{AbInk}] at (-0.15, 1.2) {Employer JD Rewriter};
+    \fill[AbAugmented, rounded corners=2pt] (3.8, 0.95) rectangle (6.2, 1.45);
+
+    \node[anchor=east, font=\fontsize{8}{10}\selectfont\color{AbInk}] at (-0.15, 0.2) {Bias Audit + Live Demo};
+    \fill[AbAccent, rounded corners=2pt] (6.1, -0.05) rectangle (8.9, 0.45);
+  \end{tikzpicture}
+\end{frame}
+
+% ── SLIDE 25: ROADMAP BEYOND HACKATHON ─────────────────────────────────────────
+\begin{frame}{Roadmap beyond the hackathon}
+  \eyebrow{10 · Long-Term Path}
+  \vspace{0.3cm}
+  \begin{columns}[T]
+    \begin{column}{0.31\linewidth}
+      \abCard[\linewidth]{
+        {\chipAccent{Phase 1 · Months 1–3}}\\[6pt]
+        {\displayserif\fontsize{15}{18}\selectfont Community Pilot}\\[5pt]
+        {\fontsize{8.2}{12}\selectfont\color{AbMuted}Partner with worker collectives and CSCs to benchmark accuracy and audio comprehension across 5 trades.}
+      }
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \abCard[\linewidth]{
+        {\chipAccent{Phase 2 · Months 4–6}}\\[6pt]
+        {\displayserif\fontsize{15}{18}\selectfont Open Credentials}\\[5pt]
+        {\fontsize{8.2}{12}\selectfont\color{AbMuted}Align QR payload with W3C Verifiable Credentials / OpenBadges and expand regional Indian languages.}
+      }
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \abCard[\linewidth]{
+        {\chipAccent{Phase 3 · Months 7–12}}\\[6pt]
+        {\displayserif\fontsize{15}{18}\selectfont Livelihood Ecosystem}\\[5pt]
+        {\fontsize{8.2}{12}\selectfont\color{AbMuted}Provide lightweight verification endpoints for MSME employers, skilling partners, and micro-credit lenders.}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── SLIDE 26: TEAM ─────────────────────────────────────────────────────────────
+\begin{frame}{Team \projname}
+  \eyebrow{11 · Builders}
+  \vspace{0.3cm}
+  \begin{columns}[T]
+    \begin{column}{0.31\linewidth}
+      \abCard[\linewidth]{
+        {\displayserif\fontsize{20}{23}\selectfont Rashmi}\\[3pt]
+        {\fontsize{8}{11}\selectfont\color{AbAccent}\textbf{Product, Inclusion \& Responsible AI}}\\[8pt]
+        {\fontsize{8.2}{12}\selectfont\color{AbMuted}Leads worker-centric UX, bilingual comprehension design, and subgroup bias audits. [VERIFY: bio/photo]}
+      }
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \abCard[\linewidth]{
+        {\displayserif\fontsize{20}{23}\selectfont Shardul}\\[3pt]
+        {\fontsize{8}{11}\selectfont\color{AbAccent}\textbf{AI Agents, Taxonomy \& Backend}}\\[8pt]
+        {\fontsize{8.2}{12}\selectfont\color{AbMuted}Architects NCO/NSQF skill extraction, task exposure scoring, and signed verification schemas. [VERIFY: bio/photo]}
+      }
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \abCard[\linewidth]{
+        {\displayserif\fontsize{20}{23}\selectfont Shalini}\\[3pt]
+        {\fontsize{8}{11}\selectfont\color{AbAccent}\textbf{Voice Frontend, Card \& Employer UX}}\\[8pt]
+        {\fontsize{8.2}{12}\selectfont\color{AbMuted}Builds Web Speech workflows, audio reskilling playback, and the skills-first employer module. [VERIFY: bio/photo]}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── SLIDE 27: CLOSING ──────────────────────────────────────────────────────────
+\begin{frame}[plain]
+  \vspace*{0.25cm}
+  \begin{columns}[c]
+    \begin{column}{0.66\linewidth}
+      {\fontsize{7.5}{9}\selectfont\bfseries\color{AbAccent}ABHIJÑĀNA · \projdevanagari\par}
+      \vspace{0.2cm}
+      {\displayserif\fontsize{25}{30}\selectfont\color{AbInk}
+        ``\shortformline''\par}
+      \vspace{0.3cm}
+      {\fontsize{9}{13}\selectfont\color{AbMuted}
+        Live showcase \& voice demo: \texttt{\liveurl}\\
+        Source repository: \texttt{\repourl}\\
+        Contact: \texttt{\contactemail}\par}
+    \end{column}
+    \begin{column}{0.30\linewidth}
+      \centering
+      \begin{tikzpicture}
+        \draw[AbAccent, line width=1.6pt] (0,0) circle (1.38cm);
+        \fill[AbAccent] (0, 1.38cm) circle (3pt);
+        \node at (0,0) {\qrcode[height=1.75cm]{\liveurl}};
+      \end{tikzpicture}
+      \vspace{0.15cm}
+      {\fontsize{7.5}{10}\selectfont\color{AbMuted}Scan for live website\par}
+    \end{column}
+  \end{columns}
+
+  \vfill
+  \hairline
+  \vspace{0.22cm}
+  \teamEmblem[0.65cm]\hspace{0.35cm}%
+  \logoPlaceholder{FITT, IIT Delhi}{Official Logo}\hspace{0.35cm}%
+  \logoPlaceholder{Unnati AI 2.0}{Official Logo}
+  \vspace{0.12cm}
+  {\fontsize{7.2}{9.5}\selectfont\color{AbMuted}\submissionnotice\ · Delivered by FITT, IIT Delhi in partnership with Microsoft.\par}
+  \vspace{0.2cm}
+\end{frame}
+
+\end{document}

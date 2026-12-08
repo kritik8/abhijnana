@@ -1,0 +1,468 @@
+\documentclass[11pt,a4paper]{scrartcl}
+
+\usepackage[margin=2.2cm, top=2.4cm, bottom=2.4cm, headheight=22pt]{geometry}
+\usepackage{../shared/theme}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{longtable}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=AbInk,
+  urlcolor=AbAccent,
+  pdftitle={Abhijñāna — Technical & Idea Report},
+  pdfauthor={Rashmi, Shardul, Shalini}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{AbLine}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\fontsize{8}{10}\selectfont\color{AbMuted}\projname\ (\projdevanagari)}
+\fancyhead[R]{\fontsize{8}{10}\selectfont\color{AbMuted}\eventname\ · \programname}
+\fancyfoot[C]{\fontsize{8.5}{10}\selectfont\color{AbMuted}\thepage}
+
+\setkomafont{section}{\displayserif\mdseries\fontsize{22}{26}\selectfont\color{AbInk}}
+\setkomafont{subsection}{\fontsize{12.5}{16}\selectfont\bfseries\color{AbInk}}
+
+\begin{document}
+
+% ── COVER PAGE ─────────────────────────────────────────────────────────────────
+\begin{titlepage}
+  \pagecolor{AbBg}
+  \color{AbInk}
+  \vspace*{0.8cm}
+  \eyebrow{\submissionnotice}
+  \vspace{0.7cm}
+
+  {\displayserif\fontsize{52}{56}\selectfont \projname\par}
+  \vspace{0.2cm}
+  {\fontsize{20}{24}\selectfont\color{AbAccent}\projdevanagari\par}
+  \vspace{0.55cm}
+  {\displayserif\fontsize{22}{28}\selectfont\color{AbInk}\tagline\par}
+  \vspace{0.35cm}
+  {\fontsize{11}{17}\selectfont\color{AbMuted}\oneliner\par}
+
+  \vspace{1.1cm}
+  \hairline
+  \vspace{0.65cm}
+
+  % Epigraph (§2a)
+  \begin{quote}
+    {\displayserif\fontsize{15}{21}\selectfont\color{AbInk}
+    ``\signatureline''\par}
+  \end{quote}
+  \vspace{0.3cm}
+  \hairline
+
+  \vfill
+  \begin{tabularx}{\linewidth}{@{} l X @{}}
+    \textbf{Theme} & \eventtheme \\
+    \textbf{Organiser} & Delivered by FITT, IIT Delhi in partnership with Microsoft \\
+    \textbf{Team} & Rashmi, Shardul, Shalini \\
+    \textbf{On-site Finale} & 16–18 December 2026, IIT Delhi \\
+    \textbf{Repository} & \url{\repourl} \\
+    \textbf{Live Prototype} & \url{\liveurl} \\
+  \end{tabularx}
+  \vspace{0.6cm}
+\end{titlepage}
+\nopagecolor
+
+% ── ABSTRACT & TOC ─────────────────────────────────────────────────────────────
+\section*{Abstract}
+India's non-agricultural workforce relies heavily on informal enterprises and unwritten employment arrangements, yet existing skilling portals, job marketplaces, and AI career tools are designed around English literacy, multi-page forms, and academic degrees. At the same time, public anxiety around artificial intelligence centres on whole-job displacement rather than practical task-level guidance. \projname\ (\projdevanagari) addresses both gaps through a voice-first AI skill passport for India's informal workers. A worker speaks naturally in Hindi or English about their daily craft; grounded AI agents map their work to India's National Classification of Occupations (NCO-2015) and National Skills Qualifications Framework (NSQF), score individual tasks as \textit{Safe}, \textit{Augmented}, or \textit{At Risk} with transparent plain-language explanations, propose 2–3 adjacent higher-value roles with audio-guided micro-learning steps, and issue a worker-confirmed, QR-verifiable skill card backed by signed JSON. On the demand side, an employer module scans job descriptions for exclusionary gates—such as arbitrary degree mandates or gendered wording—and rewrites postings skills-first. This report details the problem context, inclusive design principles, system architecture, taxonomy grounding, illustrative five-trade analysis, evaluation methodology, responsible AI guardrails, and three-day hackathon execution plan.
+
+\tableofcontents
+\clearpage
+
+% ── SECTION 1: INTRODUCTION & WHY THE NAME ─────────────────────────────────────
+\section{Introduction and Why \projname}
+\subsection{Recognition as a Structural Barrier}
+Across India's construction sites, home-based tailoring rooms, neighbourhood kirana counters, domestic care households, and urban delivery corridors, millions of workers execute intricate daily judgement calls without formal written proof of competence. Without portable proof of what they know, switching cities, negotiating higher rates, or applying for micro-enterprise working capital requires starting from scratch. Conversely, small employers rely on informal referrals or crude credential shortcuts—``graduate only'', ``fluent English''—that lock out capable craftspeople.
+
+\subsection{Why the Name \projname}
+In Kālidāsa's classical Sanskrit drama \textit{Abhijñānaśākuntalam} (\playdevanagari, ``Shakuntala recognised by the token''), King Dushyanta fails to recognise Shakuntala under a curse until the signet ring he gave her—the \textit{abhijñāna}—reappears and restores recognition. The ring does not create Shakuntala's identity; it makes who she already is legible to others.
+
+\begin{center}
+  \abCard[0.92\linewidth]{
+    {\displayserif\fontsize{14}{20}\selectfont\color{AbInk}``\shortformline''}
+  }
+\end{center}
+
+\projname\ applies that metaphor with restraint and practical purpose. Workers already possess deep craft knowledge; our system converts their own spoken words into a portable, worker-owned token of recognition.
+
+% ── SECTION 2: PROBLEM STATEMENT & VERIFIED SCALE ──────────────────────────────
+\section{Problem Statement and Verified Scale}
+\subsection{Four Interlocking Gaps}
+\begin{enumerate}[leftmargin=1.4em, itemsep=6pt]
+  \item \textbf{Absence of portable proof:} Informal work relies on verbal agreements and cash or piece-rate payments. Skills remain unrecorded across migrations and employer changes.
+  \item \textbf{Literacy and form exclusion:} Conventional job boards and government or private skilling portals assume English navigation, keyboard fluency, and written resumes.
+  \item \textbf{Job-level fear instead of task-level clarity:} Popular AI commentary labels whole trades ``safe'' or ``doomed,'' offering workers no actionable insight into which concrete tasks to preserve, which smartphone tools to adopt, and which manual ledgers to retire.
+  \item \textbf{Demand-side credential inflation:} Even when a worker builds digital skills, job advertisements frequently embed irrelevant degree gates or gender and age biases.
+\end{enumerate}
+
+\subsection{Verified Workforce Indicators}
+Every statistic cited in this proposal is drawn directly from official Government of India releases or marked explicitly where primary verification is pending.
+
+\begin{table}[h!]
+  \centering
+  \caption{Official Indian workforce informality indicators and verification status.}
+  \vspace{4pt}
+  {\small
+  \begin{tabularx}{\linewidth}{@{} l X p{5.2cm} @{}}
+    \toprule
+    \textbf{Figure} & \textbf{Indicator} & \textbf{Source} \\
+    \midrule
+    \scalestatsrows
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.92\linewidth]{../shared/figures/plfs_scale.pdf}
+  \caption{Verified informality and contract-gap indicators from the National Statistical Office (NSO), MoSPI Periodic Labour Force Survey (PLFS) Annual Reports (2022–23 and 2023–24).}
+\end{figure}
+
+% ── SECTION 3: INCLUSION PHILOSOPHY ────────────────────────────────────────────
+\section{Who Is Left Out: Designing from the Edges Inward}
+Most software built for the workforce begins with urban white-collar assumptions—a laptop browser, fluent English, PDF resumes—and later attempts to simplify down. \projname\ inverts that design order by anchoring on four frequently excluded groups:
+\begin{itemize}[leftmargin=1.4em, itemsep=6pt]
+  \item \textbf{Low-literacy workers:} Replace multi-field forms with a 30–60 second voice narrative and clear icon-assisted confirmation toggles.
+  \item \textbf{Vernacular speakers:} Support bilingual Hindi (\texttt{hi-IN}) and Indian English (\texttt{en-IN}) speech input, bridging colloquial terms (\textit{naap}, \textit{sahul}, \textit{udhaar khata}) into standard NCO-2015 terminology.
+  \item \textbf{Home-based women workers:} According to MoSPI PLFS 2023–24 notes, roughly 61\% of women workers in non-agriculture work within informal sector enterprises. Home-based tailoring, food prep, and caregiving are treated as first-class occupational competencies.
+  \item \textbf{Persons with disabilities:} Provide audio-first interaction, full keyboard navigation, WCAG AA colour contrast, status chips that never depend on colour alone, and spoken TTS playback of every reskilling recommendation.
+\end{itemize}
+
+% ── SECTION 4: FIVE-STEP VOICE-FIRST PIPELINE ──────────────────────────────────
+\section{Solution: Five Steps from Spoken Work to Verified Proof}
+\projname\ operates without custom LLM model training. Instead, it pairs zero-shot structured reasoning with a curated NCO-2015 / NSQF taxonomy file and mandatory human-in-the-loop verification.
+
+\subsection{Step 1: Bilingual Voice Input}
+In the browser, the Web Speech API (\texttt{SpeechRecognition} configured for \texttt{hi-IN} and \texttt{en-IN}) captures a worker's description of their daily work. An editable transcript box ensures dialect or noisy-market recognition errors can be corrected by the worker or an assisting facilitator, and devices without browser speech APIs fall back cleanly to text entry.
+
+\subsection{Step 2: Skill Extractor Agent + Taxonomy Grounding}
+The transcript is sent to \texttt{POST /api/analyze}, which grounds the model against a curated JSON taxonomy derived from India's National Classification of Occupations (NCO-2015) and NSQF competency levels. The agent outputs concrete skills, tools, and workflows conforming strictly to a Zod-validated JSON schema. Crucially, the worker reviews and toggles approval on every proposed skill before a credential is generated.
+
+\subsection{Step 3: Task Exposure Agent}
+Rather than assigning a single alarming label to an entire occupation, the Task Exposure agent scores each confirmed task individually under three explicit categories:
+\begin{itemize}[leftmargin=1.4em, itemsep=4pt]
+  \item \chipSafe{Safe} — Physical dexterity, unstructured site adaptation, sensory craft, or interpersonal trust.
+  \item \chipAugmented{Augmented} — Core human work accelerated by lightweight smartphone or AI helpers (voice billing, photo quotes, area calculators).
+  \item \chipAtRisk{At Risk} — Repetitive paper slips, handwritten credit ledgers, or algorithmic dispatch status updates.
+\end{itemize}
+Every label includes a plain-language one-line ``why'' so the worker understands the reasoning rather than seeing an opaque percentage.
+
+\subsection{Step 4: Reskilling Path Agent + Audio Playback}
+The agent identifies 2–3 adjacent higher-value roles (for example, moving from NSQF Level 3 Tailoring to Level 4 Boutique Sample Master or Export Quality Checker) and builds a three-week micro-learning plan using everyday tools such as WhatsApp catalogues or voice notes. Browser \texttt{SpeechSynthesis} reads the summary aloud on demand.
+
+\subsection{Step 5: QR-Verifiable Skill Card}
+Confirmed skills, NCO/NSQF references, exposure summaries, and consent scope are serialised into a canonical JSON payload with a cryptographic SHA-256/Ed25519 digest and rendered as a shareable card. Scanning the QR code opens \texttt{/verify?id=...}, allowing an employer or lender to inspect verified metadata without calling an intermediary.
+
+% ── SECTION 5: TASK-LEVEL EXPOSURE ANALYSIS (ILLUSTRATIVE) ─────────────────────
+\section{Task-Level AI Exposure Across Five Informal Trades}
+\begin{center}
+  \illustrativeBadge\quad {\small\color{AbMuted}All trade profiles below are illustrative samples from our curated taxonomy, not live user records.}
+\end{center}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.92\linewidth]{../shared/figures/task_exposure_illustrative.pdf}
+  \caption{Illustrative breakdown of Safe, Augmented, and At-Risk tasks across five representative Indian informal trades.}
+\end{figure}
+
+\subsection{Detailed Case Study: Meena Devi (Home-Based Tailor, Illustrative)}
+Meena stitches ladies' suits and bridal blouses from home under NCO \texttt{7531.0100} (NSQF Level 3). Her spoken account—taking measurements, drafting paper patterns, stitching on a machine, and quoting prices over WhatsApp—produces five distinct task evaluations:
+
+\begin{table}[h!]
+  \centering
+  \caption{Illustrative task-level AI exposure breakdown for Tailor \& Apparel Maker (Meena Devi).}
+  \vspace{4pt}
+  {\small
+  \begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{4.8cm} l >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Task} & \textbf{Exposure} & \textbf{Transparent Reason} \\
+    \midrule
+    \meenataskrows
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
+\paragraph{Adjacent Roles and 3-Week Micro-Plan (Illustrative).}
+From her confirmed baseline, the Reskilling Path agent proposes two upward pathways: \textit{Boutique Sample Master / Pattern Specialist (Level 4)} and \textit{Apparel Quality Checker in an Export Unit (Level 4)}. Rather than prescribing a multi-month classroom course, the agent constructs three weekly micro-steps delivered in simple audio sentences:
+\begin{enumerate}[leftmargin=1.4em, itemsep=4pt]
+  \item \textbf{Week 1:} Record customer measurements using structured voice notes instead of loose paper slips that frequently get misplaced.
+  \item \textbf{Week 2:} Organise sample garment photographs into a repeatable lookbook with itemised alteration rate cards for bridal and festive orders.
+  \item \textbf{Week 3:} Complete a two-hour audio-guided module on standard sizing tolerances required by formal boutique and export workshops.
+\end{enumerate}
+
+\clearpage
+\subsection{Detailed Analysis Across Remaining Four Trades (Illustrative)}
+\subsubsection{Construction Mason — Ramesh Kumar (NCO 7112.0100 · NSQF Level 3)}
+Ramesh describes his workday on site: laying brickwork, checking plumb and spirit levels (\textit{sahul}), estimating cement mortar ratios, and finishing wall plastering. Physical bricklaying, plumb alignment, and weather-dependent mortar mixing score \textit{Safe} because unstructured construction surfaces defy static automation. Material quantity estimation and blueprint reading score \textit{Augmented}, where voice-based area calculators and visual overlays raise independent contracting margins. Manual daily attendance registers score \textit{At Risk} as contractors migrate to digital muster rolls and UPI payouts. Adjacent upward pathways include \textit{Site Supervisor / Assistant Mason Foreman (L4)} and \textit{Waterproofing \& Tile-Fixing Specialist (L4)}.
+
+\subsubsection{Last-Mile Delivery Rider — Iqbal Ansari (NCO 8321.0200 · NSQF Level 3)}
+Iqbal scans parcels at a morning hub, navigates narrow lanes, collects cash-on-delivery or UPI payments, and checks customer returns. Last-50-metre navigation, gated-society coordination, and customer calls remain \textit{Safe}. Cash reconciliation and photo-assisted damage checks are \textit{Augmented}, helping riders prevent unfair penalty deductions. Algorithmic multi-stop route sequencing and automated OTP delivery status logs are already \textit{At Risk}. Adjacent upward pathways move Iqbal off weather-exposed roads into \textit{Dark-Store / Hub Inventory Coordinator (L4)} or \textit{EV Fleet Field Technician (Basic, L4)}.
+
+\subsubsection{Domestic \& Elder Care Worker — Sunita Devi (NCO 5322.0100 · NSQF Level 3)}
+Sunita cooks meals across two households, assists an elderly resident with timely medicines and blood pressure checks, and manages monthly groceries. Physical elder mobility support and medical-diet cooking are deeply \textit{Safe}, grounded in human trust and sensory judgement. Medication reminders and Hindi voice logging of BP/sugar readings are \textit{Augmented}. Routine repeat grocery list tallying is \textit{At Risk} due to quick-commerce automated baskets. Adjacent upward pathways lead toward \textit{Certified Home Health \& Geriatric Aide (L4)} or \textit{Institutional / Cloud Kitchen Prep Lead (L4)}.
+
+\subsubsection{Kirana Store Assistant — Manoj Verma (NCO 5223.0100 · NSQF Level 3)}
+Manoj weighs loose goods, maintains neighbourhood credit notebooks (\textit{udhaar khata}), receives distributor stock, and checks expiry dates. Personal rapport, trusted credit judgement, and delicate produce sorting remain \textit{Safe}. Voice-based GST billing and WhatsApp neighbourhood order handling are \textit{Augmented}. Handwritten credit ledgers and manual stock tallies are \textit{At Risk} against UPI credit apps and digital ONDC catalogues. Adjacent upward pathways include \textit{ONDC / Digital Kirana Store Operator (L4)} and \textit{FMCG Retail Store Merchandiser (L4)}.
+
+% ── SECTION 6: EMPLOYER MODULE ─────────────────────────────────────────────────
+\section{Demand-Side Innovation: The Employer Bias-Fix Module}
+A skill passport alone cannot overcome biased hiring filters. Employers paste an existing job description into \projname; the agent highlights exclusionary phrases and rewrites the posting around observable NCO/NSQF tasks.
+
+\begin{table}[h!]
+  \centering
+  \caption{Illustrative job description transformation removing gender, degree, and tool gates.}
+  \vspace{4pt}
+  {\small
+  \begin{tabularx}{\linewidth}{@{} p{6.8cm} X @{}}
+    \toprule
+    \textbf{Before (Exclusionary Posting)} & \textbf{Flagged Barrier \& Skills-First Rewrite} \\
+    \midrule
+    ``Delivery Boy / young male (age 20–28)'' & Gender and age exclusion $\rightarrow$ rewritten as ``Workshop Coordinator \& Sample Runner (All Genders)''. \\
+    ``minimum Graduate pass'' & Irrelevant degree gate $\rightarrow$ replaced with verified garment measurement or route knowledge. \\
+    ``fluent English speaking'' & Language gate $\rightarrow$ accepts clear Hindi or local language communication. \\
+    ``write daily Excel reports'' & Software gate $\rightarrow$ accepts voice logs or mobile photo updates and Abhijñāna Skill Cards. \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
+% ── SECTION 7: ARCHITECTURE, DATA FLOW & PRIVACY ───────────────────────────────
+\section{System Architecture and Privacy by Design}
+\subsection{End-to-End Architecture}
+\begin{figure}[h!]
+  \centering
+  \begin{tikzpicture}[
+    box/.style={draw=AbLine, fill=AbCard, rounded corners=3pt, minimum width=2.8cm, minimum height=1.35cm, align=center, font=\fontsize{8}{10.5}\selectfont},
+    sub/.style={draw=AbAccent!70, fill=AbAccentBg, rounded corners=3pt, minimum width=2.8cm, minimum height=1.0cm, align=center, font=\fontsize{7.5}{9.5}\selectfont}
+  ]
+    \node[box] (web) at (0, 2.2) {\textbf{Browser Client}\\Next.js · Web Speech\\TTS Audio};
+    \node[box] (api) at (3.8, 2.2) {\textbf{API Gateway}\\POST /api/analyze\\Zod + Rate Limit};
+    \node[box] (llm) at (7.6, 2.2) {\textbf{LiteLLM Agents}\\Extractor · Exposure\\Reskilling · JD Fix};
+    \node[box] (card) at (11.4, 2.2) {\textbf{Skill Card}\\Signed JSON\\QR /verify};
+
+    \node[sub] (hitl) at (3.8, 0) {\textbf{Worker Gate}\\Confirm / Edit Skills\\Explicit Consent};
+    \node[sub] (tax) at (7.6, 0) {\textbf{Curated Grounding}\\NCO-2015 / NSQF\\JSON Taxonomy};
+
+    \draw[->, AbInk, line width=0.8pt] (web) -- (api);
+    \draw[->, AbInk, line width=0.8pt] (api) -- (llm);
+    \draw[->, AbInk, line width=0.8pt] (llm) -- (card);
+    \draw[<->, AbAccent, line width=0.8pt] (hitl) -- (api);
+    \draw[->, AbAccent, line width=0.8pt] (tax) -- (llm);
+  \end{tikzpicture}
+  \caption{Six-stage Abhijñāna pipeline linking browser voice capture, deterministic NCO/NSQF taxonomy grounding, human-in-the-loop approval, and QR credential verification.}
+\end{figure}
+
+\subsection{Data Flow, Privacy Boundary, and Technology Stack}
+\begin{figure}[h!]
+  \centering
+  \begin{tikzpicture}
+    \draw[AbLine, dashed, rounded corners=4pt, fill=AbCard] (-0.4,-0.8) rectangle (4.8,2.4);
+    \node[anchor=north west, font=\fontsize{7.5}{9}\selectfont\bfseries\color{AbAccent}] at (-0.25, 2.25) {ON DEVICE (BROWSER)};
+    \node[draw=AbLine, fill=AbBg, rounded corners=2pt, align=center, text width=4.3cm, font=\fontsize{8}{11}\selectfont] at (2.2, 1.2) {Raw audio processed via Web Speech API; never saved on server};
+    \node[draw=AbLine, fill=AbBg, rounded corners=2pt, align=center, text width=4.3cm, font=\fontsize{8}{11}\selectfont] at (2.2, -0.05) {Worker edits transcript \& confirms every skill before signing};
+
+    \draw[AbLine, rounded corners=4pt, fill=AbCard] (5.5,-0.8) rectangle (13.4,2.4);
+    \node[anchor=north west, font=\fontsize{7.5}{9}\selectfont\bfseries\color{AbSafe}] at (5.65, 2.25) {MINIMAL SERVER BOUNDARY};
+    \node[draw=AbLine, fill=AbBg, rounded corners=2pt, align=center, text width=3.3cm, font=\fontsize{8}{11}\selectfont] at (7.4, 0.65) {Stateless LiteLLM call (800-char cap, zero PII needed)};
+    \node[draw=AbLine, fill=AbBg, rounded corners=2pt, align=center, text width=3.3cm, font=\fontsize{8}{11}\selectfont] at (11.4, 0.65) {Signed JSON token only; worker holds delete/revoke control};
+
+    \draw[->, AbAccent, line width=0.9pt] (4.8, 0.65) -- (5.5, 0.65);
+    \draw[->, AbInk, line width=0.8pt] (9.25, 0.65) -- (9.55, 0.65);
+  \end{tikzpicture}
+  \caption{Privacy boundary keeping voice audio local to the browser and limiting server-side state to explicit worker-confirmed credential JSON.}
+\end{figure}
+
+\begin{table}[h!]
+  \centering
+  \caption{Implementation stack across web, AI orchestration, verification, and documentation.}
+  \vspace{4pt}
+  {\small
+  \begin{tabularx}{\linewidth}{@{} p{3.8cm} X @{}}
+    \toprule
+    \textbf{Layer} & \textbf{Choice \& Rationale} \\
+    \midrule
+    Frontend \& Motion & Next.js (App Router), TypeScript, Tailwind CSS, GSAP ScrollTrigger, Lenis (with reduced-motion support) \\
+    Voice \& Audio & Browser Web Speech API (\texttt{hi-IN}, \texttt{en-IN}) + SpeechSynthesis audio guide \\
+    AI Orchestration & Server-side LiteLLM (OpenAI-compatible) + strict Zod schema + 20s timeout \\
+    Taxonomy Grounding & Curated NCO-2015 / NSQF JSON lookup (no model fine-tuning required) \\
+    Credential Proof & Signed JSON Skill Card + QR verification endpoint (\texttt{/verify}) \\
+    Documentation & Single \texttt{content.json} $\rightarrow$ XeLaTeX Beamer deck, A4 report, Matplotlib vector PDFs \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
+\subsection{Security, Rate Limiting, and Graceful Fallback}
+\begin{itemize}[leftmargin=1.4em, itemsep=5pt]
+  \item \textbf{Server-only credentials:} LiteLLM API keys live strictly on the server via environment variables (\texttt{LITELLM\_BASE\_URL}, \texttt{LITELLM\_API\_KEY}, \texttt{LITELLM\_MODEL}) and are never bundled into client JavaScript.
+  \item \textbf{Input \& abuse controls:} Transcripts are capped at 800 characters, validated with Zod, guarded by a 20-second abort timeout, and rate-limited per IP.
+  \item \textbf{Zero-error fallback:} If the upstream LLM key is unset or unreachable, the endpoint deterministically matches keywords against \texttt{taxonomy.json} and returns an explicitly badged \textit{Illustrative} result so demonstration and low-connectivity sessions never fail.
+\end{itemize}
+
+% ── SECTION 8: EVALUATION PLAN & COMPETITIVE MATRIX ────────────────────────────
+\section{Evaluation Plan, Impact Metrics, and Competitive Landscape}
+\subsection{What We Will Measure (Zero Invented Numbers)}
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.9\linewidth]{../shared/figures/impact_framework.pdf}
+  \caption{Four planned pilot metrics covering extraction accuracy, human confirmation rates, vernacular comprehension, and subgroup fairness.}
+\end{figure}
+
+\subsection{Competitive Landscape}
+\begin{table}[h!]
+  \centering
+  \caption{Comparison of \projname\ against existing workforce and skilling approaches.}
+  \vspace{4pt}
+  {\small
+  \begin{tabularx}{\linewidth}{@{} p{3.8cm} X X X X @{}}
+    \toprule
+    \textbf{Approach} & \textbf{Voice-First} & \textbf{Task Exposure} & \textbf{Verifiable Proof} & \textbf{Employer Bias Fix} \\
+    \midrule
+    \competitiverows
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
+% ── SECTION 9: RESPONSIBLE AI, RISKS & MITIGATIONS ─────────────────────────────
+\section{Responsible AI Governance and Risk Mitigation}
+\subsection{Six Ethical Commitments}
+\begin{enumerate}[leftmargin=1.4em, itemsep=5pt]
+  \item \textbf{Explicit consent:} No profile or QR token is generated without clear spoken/visual worker opt-in.
+  \item \textbf{Deletable data:} Transcripts are ephemeral; issued Skill Cards carry a revocation status.
+  \item \textbf{Worker agency:} Human-in-the-loop toggles allow editing or deleting any AI-proposed skill.
+  \item \textbf{Subgroup bias audits:} Controlled paired-transcript audits test parity across gender, dialect, and home-based vs. external trades.
+  \item \textbf{Explainable labels:} Every \textit{Safe}, \textit{Augmented}, and \textit{At Risk} score carries a plain-language reason.
+  \item \textbf{No sensitive-attribute inference:} Prompts and schemas explicitly prohibit inferring caste, religion, age, or disability.
+\end{enumerate}
+
+\subsection{Technical and Operational Risks}
+\begin{itemize}[leftmargin=1.4em, itemsep=5pt]
+  \item \textbf{Noisy-environment ASR drift:} Mitigated by editable transcript review and human skill confirmation.
+  \item \textbf{Model hallucination:} Mitigated by curated NCO/NSQF JSON grounding and strict Zod schema rejection.
+  \item \textbf{Employer scepticism:} Mitigated by distinguishing self-declared experience from structured evidence metadata and consent scope.
+  \item \textbf{Worker anxiety from risk tags:} Mitigated by foregrounding Safe human strengths first and pairing every At-Risk task with immediate audio-guided micro-reskilling.
+\end{itemize}
+
+% ── SECTION 10: EXECUTION PLAN & ROADMAP ───────────────────────────────────────
+\section{Hackathon Execution Plan and Long-Term Roadmap}
+\subsection{Three-Day On-Site Plan (16–18 December 2026, IIT Delhi)}
+\begin{figure}[h!]
+  \centering
+  \begin{tikzpicture}[xscale=1.18, yscale=0.65]
+    \node[font=\fontsize{8.5}{10}\selectfont\bfseries\color{AbInk}] at (1.5, 5.4) {Day 1 · 16 Dec};
+    \node[font=\fontsize{8.5}{10}\selectfont\bfseries\color{AbInk}] at (4.5, 5.4) {Day 2 · 17 Dec};
+    \node[font=\fontsize{8.5}{10}\selectfont\bfseries\color{AbInk}] at (7.5, 5.4) {Day 3 · 18 Dec};
+    \draw[AbLine] (0, 5.0) -- (9, 5.0);
+    \draw[AbLine, dashed] (3, 0) -- (3, 5.2);
+    \draw[AbLine, dashed] (6, 0) -- (6, 5.2);
+
+    \node[anchor=east, font=\fontsize{8}{10}\selectfont\color{AbInk}] at (-0.15, 4.2) {30-Role NCO/NSQF JSON};
+    \fill[AbAccent, rounded corners=2pt] (0.1, 3.95) rectangle (2.7, 4.45);
+
+    \node[anchor=east, font=\fontsize{8}{10}\selectfont\color{AbInk}] at (-0.15, 3.2) {Voice + /api/analyze};
+    \fill[AbInk, rounded corners=2pt] (0.7, 2.95) rectangle (3.5, 3.45);
+
+    \node[anchor=east, font=\fontsize{8}{10}\selectfont\color{AbInk}] at (-0.15, 2.2) {TTS + QR Skill Card};
+    \fill[AbSafe, rounded corners=2pt] (3.1, 1.95) rectangle (5.8, 2.45);
+
+    \node[anchor=east, font=\fontsize{8}{10}\selectfont\color{AbInk}] at (-0.15, 1.2) {Employer JD Rewriter};
+    \fill[AbAugmented, rounded corners=2pt] (3.8, 0.95) rectangle (6.2, 1.45);
+
+    \node[anchor=east, font=\fontsize{8}{10}\selectfont\color{AbInk}] at (-0.15, 0.2) {Bias Audit + Judge Demo};
+    \fill[AbAccent, rounded corners=2pt] (6.1, -0.05) rectangle (8.9, 0.45);
+  \end{tikzpicture}
+  \caption{Scoped three-day implementation schedule for the on-site finale at IIT Delhi.}
+\end{figure}
+
+\subsection{Post-Hackathon Roadmap}
+\begin{itemize}[leftmargin=1.4em, itemsep=5pt]
+  \item \textbf{Phase 1 (Months 1–3):} Field pilot with worker collectives and Common Service Centres (CSCs) across five trades to establish empirical precision and comprehension baselines.
+  \item \textbf{Phase 2 (Months 4–6):} Align QR payloads with W3C Verifiable Credentials / OpenBadges and expand voice input to additional Indian regional languages.
+  \item \textbf{Phase 3 (Months 7–12):} Release lightweight verification APIs for MSME employers, ITI/NSDC partners, and livelihood micro-credit institutions.
+\end{itemize}
+
+\section{Team and Acknowledgements}
+\begin{table}[h!]
+  \centering
+  \caption{Team Abhijñāna roles and responsibilities.}
+  \vspace{4pt}
+  {\small
+  \begin{tabularx}{\linewidth}{@{} p{2.8cm} p{4.8cm} X @{}}
+    \toprule
+    \textbf{Member} & \textbf{Focus Area} & \textbf{Core Responsibilities} \\
+    \midrule
+    Rashmi & Product, Inclusion \& Responsible AI & Worker-centric UX, bilingual comprehension design, and subgroup bias audits. [VERIFY: bio/photo] \\
+    Shardul & AI Agents, Taxonomy \& Backend & NCO/NSQF skill extraction, task exposure scoring, and signed verification schemas. [VERIFY: bio/photo] \\
+    Shalini & Voice Frontend, Card \& Employer UX & Web Speech workflows, audio reskilling playback, and skills-first employer rewriter. [VERIFY: bio/photo] \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
+\noindent Submitted to the \textbf{FITT × Microsoft AI Hackathon}, under \textbf{Unnati AI 2.0}, delivered by \textbf{FITT, IIT Delhi} in partnership with Microsoft.
+
+% ── SECTION 12: REFERENCES ─────────────────────────────────────────────────────
+\section{References}
+\begin{enumerate}[leftmargin=1.6em, itemsep=5pt]
+  \referenceitems
+\end{enumerate}
+
+% ── APPENDIX ───────────────────────────────────────────────────────────────────
+\clearpage
+\appendix
+\section{Curated NCO-2015 / NSQF Occupation Taxonomy Sample}
+{\small
+\begin{longtable}{@{} l l p{3.2cm} p{4.2cm} p{3.8cm} @{}}
+  \toprule
+  \textbf{NCO Code} & \textbf{NSQF} & \textbf{Occupation} & \textbf{Core Tasks} & \textbf{Adjacent Role} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{NCO Code} & \textbf{NSQF} & \textbf{Occupation} & \textbf{Core Tasks} & \textbf{Adjacent Role} \\
+  \midrule
+  \endhead
+  \taxonomyrows
+  \bottomrule
+\end{longtable}}
+
+\section{Structured Extraction Prompt \& Signed JSON Schema}
+\subsection{Agent System Prompt Summary}
+\begin{quote}\ttfamily\footnotesize\raggedright
+You are Abhijñāna's Skill Extractor, Task Exposure, and Reskilling Path agent. Map the worker's Hindi, Hinglish, or English work narrative to the closest NCO-2015 / NSQF occupation from the provided taxonomy. Never infer protected attributes (caste, religion, age, gender, disability). Score each task individually as safe, augmented, or at\_risk with a one-line plain-language reason, and output strict JSON.
+\end{quote}
+
+\subsection{Structured Analysis Response Schema (Zod / JSON Schema)}
+\begin{quote}\ttfamily\footnotesize\raggedright
+\{\\
+\ \ "occupation": "string",\\
+\ \ "ncoCode": "string (NCO-2015 code)",\\
+\ \ "nsqfLevel": "integer (1..8)",\\
+\ \ "confirmedSkills": ["string"],\\
+\ \ "tasks": [\{ "task": "string", "exposure": "safe|augmented|at\_risk",\\
+\ \ \ \ "score": "1..99", "reason": "string" \}],\\
+\ \ "adjacentRoles": [\{ "role": "string", "nsqfLevel": "integer",\\
+\ \ \ \ "bridge": "string" \}],\\
+\ \ "microPlan": ["string"],\\
+\ \ "audioSummary": "string"\\
+\}
+\end{quote}
+
+\subsection{Illustrative Signed Skill Card Payload}
+\begin{quote}\ttfamily\footnotesize\raggedright
+\{\\
+\ \ "schema": "https://abhijnana.in/schemas/skill-card/v1",\\
+\ \ "cardId": "ABH-2026-IN-0419",\\
+\ \ "status": "ACTIVE\_WORKER\_CONFIRMED",\\
+\ \ "illustrative": true,\\
+\ \ "holder": "Meena Devi",\\
+\ \ "occupation": "Tailor \& Apparel Maker",\\
+\ \ "taxonomyReference": "NCO 7531.0100 · NSQF Level 3",\\
+\ \ "proof": \{ "algorithm": "HMAC-SHA256 / Ed25519",\\
+\ \ \ \ "digest": "9f4c2a8b17e3d054...c81e" \}\\
+\}
+\end{quote}
+
+\end{document}
