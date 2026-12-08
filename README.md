@@ -2,7 +2,7 @@
 
 **Meaning:** In Sanskrit, *abhijñāna* means recognition—a token by which a person is recognised.  
 **Tagline:** *Be recognised for what you know.*  
-**Live showcase:** `https://abhijnana.vercel.app` *(update once linked to your Vercel project)*
+**Live showcase:** `https://abhijnana-iota.vercel.app`
 
 ---
 
