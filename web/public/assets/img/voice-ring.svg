@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none" role="img" aria-label="Editorial vector illustration showing spoken voice waveforms transforming into a signet ring of skill recognition">
+  <rect width="640" height="440" rx="8" fill="#FFFDF9" />
+  <rect x="24" y="24" width="592" height="392" rx="4" stroke="#DDD7CC" stroke-width="1" />
+  <!-- Spoken waveform bars on left -->
+  <g stroke="#16140F" stroke-width="2.5" stroke-linecap="round">
+    <line x1="88" y1="205" x2="88" y2="235" />
+    <line x1="108" y1="185" x2="108" y2="255" />
+    <line x1="128" y1="160" x2="128" y2="280" stroke="#C2410C" />
+    <line x1="148" y1="190" x2="148" y2="250" />
+    <line x1="168" y1="170" x2="168" y2="270" stroke="#C2410C" />
+    <line x1="188" y1="198" x2="188" y2="242" />
+    <line x1="208" y1="210" x2="208" y2="230" />
+  </g>
+  <!-- Connecting hairline -->
+  <path d="M228 220 H340" stroke="#76716A" stroke-width="1" stroke-dasharray="4 4" />
+  <circle cx="340" cy="220" r="3.5" fill="#C2410C" />
+  <!-- Ring of recognition -->
+  <circle cx="456" cy="220" r="102" stroke="#16140F" stroke-width="1.5" />
+  <circle cx="456" cy="220" r="84" stroke="#C2410C" stroke-width="2" />
+  <circle cx="456" cy="118" r="7" fill="#C2410C" />
+  <!-- Inner QR-like recognition grid -->
+  <g fill="#16140F" opacity="0.88">
+    <rect x="424" y="188" width="18" height="18" rx="2" />
+    <rect x="470" y="188" width="18" height="18" rx="2" />
+    <rect x="424" y="234" width="18" height="18" rx="2" />
+    <rect x="450" y="214" width="12" height="12" fill="#C2410C" />
+    <rect x="470" y="234" width="8" height="8" />
+    <rect x="480" y="244" width="8" height="8" />
+    <rect x="450" y="190" width="10" height="8" />
+    <rect x="426" y="214" width="12" height="8" />
+  </g>
+  <text x="88" y="346" font-family="Inter, sans-serif" font-size="11" fill="#76716A" letter-spacing="1.4">VOICE IN · HINDI &amp; ENGLISH</text>
+  <text x="382" y="362" font-family="Inter, sans-serif" font-size="11" fill="#76716A" letter-spacing="1.4">VERIFIABLE TOKEN OUT</text>
+</svg>

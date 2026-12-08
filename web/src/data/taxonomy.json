@@ -1,0 +1,105 @@
+[
+  {
+    "ncoCode": "7531.0100",
+    "nsqfLevel": 3,
+    "occupation": "Tailor & Apparel Maker",
+    "sector": "Apparel & Home-Based Craft",
+    "keywords": ["tailor", "silai", "blouse", "suit", "stitching", "measurement", "naap", "pattern", "alteration", "kapda", "machine"],
+    "coreTasks": [
+      { "task": "Custom body measurement & fabric drape adjustment", "exposure": "safe", "score": 18, "reason": "Requires tactile judgement across diverse body shapes and stretch/weave behaviour." },
+      { "task": "Precision stitching, piping & complex alterations", "exposure": "safe", "score": 22, "reason": "Fine manual dexterity and garment repair cannot be cheaply automated for custom pieces." },
+      { "task": "Pattern drafting & blouse design variation", "exposure": "augmented", "score": 52, "reason": "AI visual catalogue & measurement calculators speed up custom design previews." },
+      { "task": "WhatsApp order tracking & price quoting", "exposure": "augmented", "score": 60, "reason": "Voice-to-invoice templates and automated reminders save hours of manual follow-up." },
+      { "task": "Copying standard measurement charts onto paper slips", "exposure": "at_risk", "score": 78, "reason": "Paper slip tracking is prone to loss and replaced by simple digital order logs." }
+    ],
+    "adjacentRoles": [
+      { "role": "Boutique Sample Master / Pattern Specialist", "nsqfLevel": 4, "bridge": "Learn digital sizing charts and 3-day capsule collection costing via WhatsApp." },
+      { "role": "Apparel Quality Checker (Export Unit)", "nsqfLevel": 4, "bridge": "Apply seam and stitch inspection skills to formal garment factory defect checklists." }
+    ]
+  },
+  {
+    "ncoCode": "7112.0100",
+    "nsqfLevel": 3,
+    "occupation": "Construction Mason",
+    "sector": "Construction & Infrastructure",
+    "keywords": ["mason", "rajmistri", "mistri", "eent", "brick", "plaster", "cement", "sahul", "plumb", "site", "chinai"],
+    "coreTasks": [
+      { "task": "Bricklaying, plumb alignment & uneven wall plastering", "exposure": "safe", "score": 14, "reason": "Unstructured site surfaces and heavy physical coordination stay firmly human." },
+      { "task": "On-site mortar mixing & curing inspection", "exposure": "safe", "score": 20, "reason": "Depends on local weather, sand moisture, and physical consistency checks." },
+      { "task": "Material quantity & cement-bag cost estimation", "exposure": "augmented", "score": 54, "reason": "Voice-based calculators prevent material waste and help win independent sub-contracts." },
+      { "task": "Manual daily labour attendance & wage slips", "exposure": "at_risk", "score": 76, "reason": "Contractors increasingly mandate digital muster rolls and UPI logs." }
+    ],
+    "adjacentRoles": [
+      { "role": "Site Supervisor / Assistant Mason Foreman", "nsqfLevel": 4, "bridge": "Pair masonry experience with voice material estimation and digital muster logs." },
+      { "role": "Waterproofing & Tile-Fixing Specialist", "nsqfLevel": 4, "bridge": "Add chemical waterproofing ratios and laser-level tiling for higher daily rates." }
+    ]
+  },
+  {
+    "ncoCode": "8321.0200",
+    "nsqfLevel": 3,
+    "occupation": "Last-Mile Delivery Rider",
+    "sector": "Logistics & Hyperlocal Delivery",
+    "keywords": ["delivery", "rider", "parcel", "courier", "bike", "scooter", "cod", "upi", "warehouse", "hub", "route"],
+    "coreTasks": [
+      { "task": "Last-50-metre navigation & gated-society handoff", "exposure": "safe", "score": 24, "reason": "Unmapped lanes, local gatekeepers, and customer calls require human adaptability." },
+      { "task": "Cash-on-delivery reconciliation & return quality check", "exposure": "augmented", "score": 55, "reason": "Photo-assisted damage checks protect riders from unfair penalty deductions." },
+      { "task": "Multi-stop route sequencing", "exposure": "at_risk", "score": 82, "reason": "Dispatch algorithms already automate stop ordering and dynamic re-routing." },
+      { "task": "Standard delivery status updates & OTP logging", "exposure": "at_risk", "score": 85, "reason": "Fully automated via app scans and automated customer messaging." }
+    ],
+    "adjacentRoles": [
+      { "role": "Dark-Store / Hub Inventory Coordinator", "nsqfLevel": 4, "bridge": "Transition from road exposure to indoor shift-lead scanning, bin audits, and dispatch." },
+      { "role": "EV Fleet Field Technician (Basic)", "nsqfLevel": 4, "bridge": "Leverage daily two-wheeler familiarity into battery swap and preventive maintenance." }
+    ]
+  },
+  {
+    "ncoCode": "5322.0100",
+    "nsqfLevel": 3,
+    "occupation": "Domestic & Elder Care Worker",
+    "sector": "Domestic Work & Caregiving",
+    "keywords": ["domestic", "care", "elder", "cook", "khana", "ghar", "dawai", "bp", "cleaning", "buzurg", "patient"],
+    "coreTasks": [
+      { "task": "Physical elder assistance, mobility support & companionship", "exposure": "safe", "score": 10, "reason": "Empathy, physical safety, and human trust cannot be replaced by software." },
+      { "task": "Fresh home cooking adapted to medical diet needs", "exposure": "safe", "score": 16, "reason": "Sensory cooking judgement and kitchen hygiene remain hands-on." },
+      { "task": "Medication schedule reminders & vitals logging", "exposure": "augmented", "score": 49, "reason": "Voice reminders in Hindi help log daily BP/sugar readings cleanly for family doctors." },
+      { "task": "Monthly household grocery list & expense tally", "exposure": "at_risk", "score": 74, "reason": "Quick-commerce repeat baskets automate routine household re-ordering." }
+    ],
+    "adjacentRoles": [
+      { "role": "Certified Home Health & Geriatric Aide", "nsqfLevel": 4, "bridge": "Formalise existing elder care with basic vitals charting and emergency red-flag awareness." },
+      { "role": "Institutional / Cloud Kitchen Prep Lead", "nsqfLevel": 4, "bridge": "Combine multi-diet cooking with batch hygiene and portion standards." }
+    ]
+  },
+  {
+    "ncoCode": "5223.0100",
+    "nsqfLevel": 3,
+    "occupation": "Kirana Store Assistant",
+    "sector": "Retail & Neighbourhood Trade",
+    "keywords": ["kirana", "dukaan", "shop", "grocery", "udhaar", "khata", "samaan", "stock", "expiry", "weigh", "tol", "billing"],
+    "coreTasks": [
+      { "task": "Customer rapport, local credit trust & custom loose weighing", "exposure": "safe", "score": 25, "reason": "Neighbourhood relationships and judgement on trusted credit stay human-led." },
+      { "task": "Shelf replenishment & perishable freshness sorting", "exposure": "safe", "score": 28, "reason": "Physical handling of varied packs and fresh produce remains manual." },
+      { "task": "Voice-based GST billing & WhatsApp neighbourhood orders", "exposure": "augmented", "score": 58, "reason": "Speech-to-bill apps let staff serve phone orders rapidly without fluent typing." },
+      { "task": "Handwritten paper udhaar khata & manual stock tally", "exposure": "at_risk", "score": 81, "reason": "UPI credit apps and barcode/ONDC catalogues replace manual paper ledgers." }
+    ],
+    "adjacentRoles": [
+      { "role": "ONDC / Digital Kirana Store Operator", "nsqfLevel": 4, "bridge": "Move from counter helper to managing digital storefront stock and hyperlocal fulfilment." },
+      { "role": "FMCG Retail Store Merchandiser", "nsqfLevel": 4, "bridge": "Apply FIFO expiry checks and distributor reconciliation in organised retail." }
+    ]
+  },
+  {
+    "ncoCode": "7411.0100",
+    "nsqfLevel": 3,
+    "occupation": "Domestic Electrician / Wireman",
+    "sector": "Electrical & Power Services",
+    "keywords": ["electrician", "bijli", "wire", "wiring", "mcb", "switch", "inverter", "fan", "fault", "repair"],
+    "coreTasks": [
+      { "task": "On-site fault diagnosis & concealed wiring repair", "exposure": "safe", "score": 15, "reason": "Tracing varied legacy wiring inside walls requires hands-on testing and safety awareness." },
+      { "task": "Distribution board, MCB & inverter installation", "exposure": "safe", "score": 19, "reason": "Physical mounting and load balancing remain skilled manual trades." },
+      { "task": "Voice-guided load calculation & customer quote generation", "exposure": "augmented", "score": 47, "reason": "Mobile quote templates speed up transparent estimation for home clients." },
+      { "task": "Manual appointment booking via phone notebook", "exposure": "at_risk", "score": 72, "reason": "Service aggregator apps automate slot scheduling and reminders." }
+    ],
+    "adjacentRoles": [
+      { "role": "Solar Rooftop PV Installer", "nsqfLevel": 4, "bridge": "Extend AC/DC wiring and MCB safety skills to rooftop solar array installation." },
+      { "role": "Smart Home & EV Charger Technician", "nsqfLevel": 4, "bridge": "Learn residential EV wall-box earthing and smart meter setup." }
+    ]
+  }
+]
