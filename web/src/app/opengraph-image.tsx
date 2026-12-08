@@ -70,7 +70,7 @@ export default function Image() {
           }}
         >
           <span>Voice → NCO/NSQF Skills → Safe / Augmented / At-Risk → QR Skill Card</span>
-          <span>Team: Rashmi · Shardul · Shalini</span>
+          <span>Team: Kritik · Suhani</span>
         </div>
       </div>
     ),

@@ -43,7 +43,7 @@ export function SkillCardSection() {
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
-              {content.skillCard.eyebrow}
+              05 · The Skill Card
             </p>
             <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
               {content.skillCard.title}

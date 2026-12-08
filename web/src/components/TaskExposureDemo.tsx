@@ -51,45 +51,35 @@ export function TaskExposureDemo() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
-              {content.taskExposure.eyebrow}
+              03 · Task-level AI exposure
             </p>
-            <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight md:text-6xl">
+            <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
               {content.taskExposure.title}
             </h2>
-            <p className="mt-4 text-base text-[var(--muted)] md:text-lg">
-              {content.taskExposure.lead}
+            <p className="mt-3 text-base text-[var(--muted)]">
+              Pick a trade to inspect task-level exposure labels and plain-language reasons.
             </p>
           </div>
-          <span className="inline-flex w-fit items-center rounded-full border border-[var(--line)] bg-[var(--card)] px-3 py-1 text-[11px] font-medium text-[var(--muted)]">
-            {content.taskExposure.illustrativeBadge}
-          </span>
-        </div>
-
-        {/* Rubric legend */}
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {content.taskExposure.rubric.map((r) => {
-            const meta = EXPOSURE_META[r.status as keyof typeof EXPOSURE_META];
-            const Icon = meta.icon;
-            return (
-              <div
-                key={r.status}
-                className="rounded-md border border-[var(--line)] bg-[var(--card)] p-4"
-              >
-                <div className="flex items-center gap-2">
-                  <span
-                    className="inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-medium"
-                    style={{ backgroundColor: meta.soft, color: meta.color }}
-                  >
-                    <Icon className="h-3.5 w-3.5" />
-                    {r.label}
-                  </span>
-                </div>
-                <p className="mt-2.5 text-xs leading-relaxed text-[var(--muted)]">
-                  {r.definition}
-                </p>
-              </div>
-            );
-          })}
+          <div className="flex flex-wrap items-center gap-2">
+            {content.taskExposure.rubric.map((r) => {
+              const meta = EXPOSURE_META[r.status as keyof typeof EXPOSURE_META];
+              const Icon = meta.icon;
+              return (
+                <span
+                  key={r.status}
+                  title={r.definition}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium"
+                  style={{ backgroundColor: meta.soft, color: meta.color }}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {r.label}
+                </span>
+              );
+            })}
+            <span className="inline-flex items-center rounded-full border border-[var(--line)] bg-[var(--card)] px-3 py-1 text-[11px] text-[var(--muted)]">
+              Illustrative
+            </span>
+          </div>
         </div>
 
         {/* Trade selector tabs */}

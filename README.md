@@ -91,6 +91,6 @@ Outputs are written to:
 
 ## Team & Hackathon Credit
 
-- **Team:** Rashmi, Shardul, Shalini
+- **Team:** Kritik, Suhani
 - **Submitted to:** FITT × Microsoft AI Hackathon, under **Unnati AI 2.0**, delivered by **FITT, IIT Delhi** in partnership with Microsoft
 - **Theme:** *AI-Powered Workforce Transformation: Building an Inclusive Future of Work*

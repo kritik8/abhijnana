@@ -6,16 +6,12 @@ import { siteConfig } from "../../site.config";
 
 const SECTIONS = [
   { id: "problem", num: "01", label: "Problem" },
-  { id: "inclusion", num: "02", label: "Include" },
-  { id: "solution", num: "03", label: "Solution" },
-  { id: "exposure", num: "04", label: "Exposure" },
-  { id: "architecture", num: "05", label: "Architecture" },
-  { id: "skill-card", num: "06", label: "Card" },
-  { id: "employer", num: "07", label: "Employer" },
-  { id: "metrics", num: "08", label: "Metrics" },
-  { id: "responsible-ai", num: "09", label: "Ethics" },
-  { id: "plan", num: "10", label: "Plan" },
-  { id: "team", num: "11", label: "Team" },
+  { id: "solution", num: "02", label: "Solution" },
+  { id: "exposure", num: "03", label: "Exposure" },
+  { id: "architecture", num: "04", label: "Architecture" },
+  { id: "skill-card", num: "05", label: "Card" },
+  { id: "employer", num: "06", label: "Employer" },
+  { id: "trust", num: "07", label: "Trust & Plan" },
 ];
 
 export function Navigation({

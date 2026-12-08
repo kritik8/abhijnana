@@ -793,26 +793,20 @@
   ],
   "team": {
     "eyebrow": "11 · Team",
-    "title": "Three builders, one shared conviction.",
-    "lead": "Working together to make AI legible, inclusive, and useful for the people who keep India running.",
+    "title": "Built by Kritik & Suhani.",
+    "lead": "Two builders working on voice-first, verifiable recognition for India’s informal workforce.",
     "members": [
       {
-        "name": "Rashmi",
-        "role": "Product, Inclusion Research & Responsible AI",
-        "bio": "Leads worker-centric UX, bilingual comprehension design, and bias-audit methodology. [VERIFY: full bio & photo]",
-        "initials": "R"
+        "name": "Kritik",
+        "role": "",
+        "bio": "",
+        "initials": "K"
       },
       {
-        "name": "Shardul",
-        "role": "AI Agents, NCO/NSQF Taxonomy & Backend",
-        "bio": "Architects structured skill extraction, task-exposure scoring, and signed verification schemas. [VERIFY: full bio & photo]",
-        "initials": "Sh"
-      },
-      {
-        "name": "Shalini",
-        "role": "Voice Frontend, Skill Card & Employer Module",
-        "bio": "Builds Web Speech workflows, accessible audio playback, and the skills-first employer rewriter. [VERIFY: full bio & photo]",
-        "initials": "Sl"
+        "name": "Suhani",
+        "role": "",
+        "bio": "",
+        "initials": "S"
       }
     ]
   },

@@ -63,16 +63,12 @@ export function AbhijnanaShowcase() {
     // Track active section in nav
     const sectionIds = [
       "problem",
-      "inclusion",
       "solution",
       "exposure",
       "architecture",
       "skill-card",
       "employer",
-      "metrics",
-      "responsible-ai",
-      "plan",
-      "team",
+      "trust",
     ];
     const observer = new IntersectionObserver(
       (entries) => {
@@ -264,43 +260,25 @@ export function AbhijnanaShowcase() {
 
               <p
                 data-hero-reveal
-                className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--muted)] md:text-lg"
+                className="mt-6 max-w-xl text-base leading-relaxed text-[var(--muted)] md:text-lg"
               >
-                {content.hero.subheadline}
+                {content.meta.oneLiner}
               </p>
 
               <div data-hero-reveal className="mt-9 flex flex-wrap items-center gap-3.5">
                 <a
-                  href="#why-abhijnana"
+                  href="#try-it"
                   className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-6 py-3 text-xs font-medium text-[var(--bg)] transition-opacity hover:opacity-90"
                 >
-                  {content.hero.primaryCta}
+                  {content.hero.secondaryCta}
                   <ArrowDownRight className="h-4 w-4" />
                 </a>
                 <a
-                  href="#try-it"
+                  href="#why-abhijnana"
                   className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--card)] px-6 py-3 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                 >
-                  {content.hero.secondaryCta}
+                  {content.hero.primaryCta}
                 </a>
-              </div>
-
-              <div
-                data-hero-reveal
-                className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 pt-6 hairline-t text-xs text-[var(--muted)]"
-              >
-                <span>
-                  <strong className="font-medium text-[var(--ink)]">Wordmark:</strong>{" "}
-                  {siteConfig.projectName} ({siteConfig.devanagariName})
-                </span>
-                <span>
-                  <strong className="font-medium text-[var(--ink)]">Theme:</strong>{" "}
-                  Inclusive Future of Work
-                </span>
-                <span>
-                  <strong className="font-medium text-[var(--ink)]">Team:</strong>{" "}
-                  Rashmi · Shardul · Shalini
-                </span>
               </div>
             </div>
 
@@ -382,72 +360,73 @@ export function AbhijnanaShowcase() {
                 </span>
               ))}
             </p>
-
-            <p className="mx-auto mt-8 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
-              In Kālidāsa’s <em>{content.nameStory.playTitle}</em> (
-              <span className="font-devanagari">{content.nameStory.playSanskrit}</span>), the signet
-              ring restores recognition. No verse is fabricated or quoted; only this classical turning
-              point guides our design.
-            </p>
           </div>
         </section>
 
-        {/* ── 01 PROBLEM (Sticky stacked cards + Verified PLFS scale) ─────────── */}
-        <section id="problem" className="hairline-t py-24 md:py-32">
+        {/* ── 01 PROBLEM & WHO WE INCLUDE ─────────────────────────────────────── */}
+        <section id="problem" className="hairline-t py-20 md:py-28">
           <div className="mx-auto max-w-7xl px-5 md:px-10">
             <div className="grid gap-12 lg:grid-cols-12">
               <div className="lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
                 <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
-                  {content.problem.eyebrow}
+                  01 · Problem &amp; Inclusion
                 </p>
                 <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
                   {content.problem.title}
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-[var(--muted)]">
+                <p className="mt-4 text-sm leading-relaxed text-[var(--muted)] md:text-base">
                   {content.problem.lead}
                 </p>
 
                 {/* Verified PLFS Scale Metrics */}
-                <div className="mt-8 grid grid-cols-2 gap-3">
-                  {content.scaleStats.slice(0, 4).map((stat) => (
+                <div className="mt-7 grid grid-cols-3 gap-2.5">
+                  {content.scaleStats.slice(0, 3).map((stat) => (
                     <div
                       key={stat.label}
-                      className="rounded-lg border border-[var(--line)] bg-[var(--card)] p-4"
+                      className="rounded-lg border border-[var(--line)] bg-[var(--card)] p-3.5"
                     >
-                      <div className="font-display text-3xl text-[var(--accent)]">
+                      <div className="font-display text-2xl text-[var(--accent)] md:text-3xl">
                         {stat.value}
                       </div>
-                      <p className="mt-1.5 text-[11px] leading-snug text-[var(--ink)]">
+                      <p className="mt-1 text-[10px] leading-snug text-[var(--muted)]">
                         {stat.label}
-                      </p>
-                      <p className="mt-1 text-[10px] text-[var(--muted)]">
-                        Source: {stat.source}
                       </p>
                     </div>
                   ))}
                 </div>
+                <p className="mt-2 text-[10px] text-[var(--muted)]">
+                  Source: MoSPI Periodic Labour Force Survey (2022–23 &amp; 2023–24).
+                </p>
+
+                {/* Designed for */}
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {content.inclusion.groups.map((g) => (
+                    <span
+                      key={g.title}
+                      title={g.design}
+                      className="rounded-full border border-[var(--line)] bg-[var(--card)] px-3 py-1 text-[11px] font-medium text-[var(--ink)]"
+                    >
+                      {g.title}
+                    </span>
+                  ))}
+                </div>
               </div>
 
-              {/* Sticky stacked problem gap cards */}
-              <div className="space-y-6 lg:col-span-7">
+              {/* Sticky stacked problem gap cards (concise) */}
+              <div className="space-y-4 lg:col-span-7">
                 {content.problem.gaps.map((gap, idx) => (
                   <div
                     key={gap.index}
-                    className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-7 shadow-sm lg:sticky"
-                    style={{ top: `${6 + idx * 1.4}rem` }}
+                    className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-6 shadow-sm lg:sticky"
+                    style={{ top: `${6 + idx * 1.2}rem` }}
                   >
-                    <div className="flex items-center justify-between pb-4 hairline-b">
-                      <span className="font-mono text-xs font-semibold text-[var(--accent)]">
-                        GAP {gap.index}
-                      </span>
-                      <span className="text-[11px] text-[var(--muted)]">
-                        Informal Workforce Barrier
-                      </span>
-                    </div>
-                    <h3 className="mt-4 font-display text-3xl text-[var(--ink)]">
+                    <span className="font-mono text-[11px] font-semibold text-[var(--accent)]">
+                      GAP {gap.index}
+                    </span>
+                    <h3 className="mt-2 font-display text-2xl text-[var(--ink)] md:text-3xl">
                       {gap.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
                       {gap.detail}
                     </p>
                   </div>
@@ -457,102 +436,41 @@ export function AbhijnanaShowcase() {
           </div>
         </section>
 
-        {/* ── 02 WHO WE INCLUDE ────────────────────────────────────────────────── */}
-        <section id="inclusion" className="hairline-t py-24 md:py-32">
-          <div className="mx-auto max-w-7xl px-5 md:px-10">
-            <div className="grid items-center gap-12 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <div
-                  data-clip-reveal
-                  data-parallax
-                  className="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--card)] p-2"
-                >
-                  <img
-                    src="/assets/img/inclusion-circle.svg"
-                    alt="Concentric inclusion design across low-literacy, vernacular, women, and disabled workers"
-                    className="h-auto w-full rounded-lg"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-
-              <div className="lg:col-span-7">
-                <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
-                  {content.inclusion.eyebrow}
-                </p>
-                <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
-                  {content.inclusion.title}
-                </h2>
-                <p className="mt-4 text-base text-[var(--muted)]">
-                  {content.inclusion.lead}
-                </p>
-
-                <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                  {content.inclusion.groups.map((group) => (
-                    <div
-                      key={group.title}
-                      className="rounded-lg border border-[var(--line)] bg-[var(--card)] p-5"
-                    >
-                      <h3 className="font-display text-2xl text-[var(--ink)]">
-                        {group.title}
-                      </h3>
-                      <p className="mt-2 text-xs text-[var(--muted)]">
-                        <strong className="font-medium text-[var(--ink)]">Barrier:</strong>{" "}
-                        {group.need}
-                      </p>
-                      <p className="mt-2 text-xs leading-relaxed text-[var(--ink)]">
-                        <strong className="font-medium text-[var(--accent)]">Design:</strong>{" "}
-                        {group.design}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── 03 SOLUTION (Pinned horizontal track on desktop) ─────────────────── */}
-        <section id="solution" className="hairline-t py-24 md:py-28">
+        {/* ── 02 SOLUTION (Pinned horizontal track on desktop) ─────────────────── */}
+        <section id="solution" className="hairline-t py-20 md:py-24">
           <div data-solution-pin className="mx-auto max-w-7xl overflow-hidden px-5 md:px-10">
             <div className="max-w-2xl">
               <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
-                {content.solution.eyebrow}
+                02 · Solution
               </p>
               <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
                 {content.solution.title}
               </h2>
-              <p className="mt-4 text-base text-[var(--muted)]">
-                {content.solution.lead}
-              </p>
             </div>
 
             <div
               data-solution-track
-              className="mt-12 grid gap-5 lg:flex lg:w-max lg:flex-row lg:gap-6"
+              className="mt-10 grid gap-4 lg:flex lg:w-max lg:flex-row lg:gap-5"
             >
               {content.solution.steps.map((s) => (
                 <article
                   key={s.step}
-                  className="flex flex-col justify-between rounded-xl border border-[var(--line)] bg-[var(--card)] p-7 lg:w-[340px] lg:shrink-0"
+                  className="flex flex-col justify-between rounded-xl border border-[var(--line)] bg-[var(--card)] p-6 lg:w-[300px] lg:shrink-0"
                 >
                   <div>
-                    <div className="flex items-center justify-between pb-4 hairline-b">
+                    <div className="flex items-center justify-between pb-3 hairline-b">
                       <span className="font-mono text-xs font-semibold text-[var(--accent)]">
                         STEP {s.step}
                       </span>
                       <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
                     </div>
-                    <h3 className="mt-5 font-display text-3xl text-[var(--ink)]">
+                    <h3 className="mt-4 font-display text-2xl text-[var(--ink)]">
                       {s.name}
                     </h3>
-                    <p className="mt-3 text-sm font-medium leading-relaxed text-[var(--ink)]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
                       {s.summary}
                     </p>
                   </div>
-                  <p className="mt-6 pt-4 hairline-t text-xs leading-relaxed text-[var(--muted)]">
-                    {s.detail}
-                  </p>
                 </article>
               ))}
             </div>
@@ -574,165 +492,66 @@ export function AbhijnanaShowcase() {
         {/* ── 07 EMPLOYER MODULE ──────────────────────────────────────────────── */}
         <EmployerSection />
 
-        {/* ── 08 IMPACT METRICS ───────────────────────────────────────────────── */}
-        <section id="metrics" className="hairline-t py-24 md:py-32">
+        {/* ── 07 TRUST, METRICS & 3-DAY PLAN (Compact Grid) ───────────────────── */}
+        <section id="trust" className="hairline-t py-20 md:py-24">
           <div className="mx-auto max-w-7xl px-5 md:px-10">
-            <div className="max-w-2xl">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
-                {content.impactMetrics.eyebrow}
-              </p>
-              <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
-                {content.impactMetrics.title}
-              </h2>
-              <p className="mt-4 text-base text-[var(--muted)]">
-                {content.impactMetrics.lead}
-              </p>
-            </div>
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
+              07 · Trust, Metrics &amp; Execution
+            </p>
+            <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
+              Built responsibly, measured honestly.
+            </h2>
 
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {content.impactMetrics.metrics.map((m) => (
-                <div
-                  key={m.metric}
-                  className="flex flex-col justify-between rounded-xl border border-[var(--line)] bg-[var(--card)] p-6"
-                >
-                  <div>
-                    <span className="inline-block rounded border border-[var(--line)] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-[var(--muted)]">
-                      Pilot Metric
-                    </span>
-                    <h3 className="mt-3 font-display text-2xl text-[var(--ink)]">
-                      {m.metric}
-                    </h3>
-                    <p className="mt-2.5 text-xs leading-relaxed text-[var(--muted)]">
+            <div className="mt-10 grid gap-6 lg:grid-cols-3">
+              {/* Responsible AI */}
+              <div className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-6">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                  <Shield className="h-3.5 w-3.5" />
+                  <span>Responsible AI</span>
+                </div>
+                <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-[var(--muted)]">
+                  {content.responsibleAi.pillars.map((p) => (
+                    <li key={p.title}>
+                      <strong className="font-medium text-[var(--ink)]">{p.title}:</strong>{" "}
+                      {p.detail}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Pilot Metrics (zero fabricated numbers) */}
+              <div className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-6">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                  <FileText className="h-3.5 w-3.5" />
+                  <span>Pilot Metrics (To Measure)</span>
+                </div>
+                <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-[var(--muted)]">
+                  {content.impactMetrics.metrics.map((m) => (
+                    <li key={m.metric}>
+                      <strong className="font-medium text-[var(--ink)]">{m.metric}:</strong>{" "}
                       {m.target}
-                    </p>
-                  </div>
-                  <p className="mt-5 pt-3 hairline-t text-[11px] font-medium text-[var(--ink)]">
-                    Method: {m.method}
-                  </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* 3-Day On-Site Plan */}
+              <div className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-6">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                  <Calendar className="h-3.5 w-3.5" />
+                  <span>3-Day IIT Delhi Plan</span>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── 09 RESPONSIBLE AI ───────────────────────────────────────────────── */}
-        <section id="responsible-ai" className="hairline-t py-24 md:py-32">
-          <div className="mx-auto max-w-7xl px-5 md:px-10">
-            <div className="max-w-2xl">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
-                {content.responsibleAi.eyebrow}
-              </p>
-              <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
-                {content.responsibleAi.title}
-              </h2>
-              <p className="mt-4 text-base text-[var(--muted)]">
-                {content.responsibleAi.lead}
-              </p>
-            </div>
-
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {content.responsibleAi.pillars.map((p) => (
-                <div
-                  key={p.title}
-                  className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-6"
-                >
-                  <Shield className="h-4 w-4 text-[var(--accent)]" />
-                  <h3 className="mt-3 font-display text-2xl text-[var(--ink)]">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
-                    {p.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── 10 ON-SITE 3-DAY PLAN ───────────────────────────────────────────── */}
-        <section id="plan" className="hairline-t py-24 md:py-32">
-          <div className="mx-auto max-w-7xl px-5 md:px-10">
-            <div className="max-w-2xl">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
-                {content.onsitePlan.eyebrow}
-              </p>
-              <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
-                {content.onsitePlan.title}
-              </h2>
-              <p className="mt-4 text-base text-[var(--muted)]">
-                {content.onsitePlan.lead}
-              </p>
-            </div>
-
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {content.onsitePlan.days.map((d) => (
-                <div
-                  key={d.day}
-                  className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-6"
-                >
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-                    <Calendar className="h-3.5 w-3.5" />
-                    <span>{d.day}</span>
-                  </div>
-                  <h3 className="mt-2 font-display text-2xl text-[var(--ink)]">
-                    {d.focus}
-                  </h3>
-                  <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-[var(--muted)]">
-                    {d.tasks.map((task) => (
-                      <li key={task} className="flex gap-2">
-                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
-                        <span>{task}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── 11 TEAM ─────────────────────────────────────────────────────────── */}
-        <section id="team" className="hairline-t py-24 md:py-32">
-          <div className="mx-auto max-w-7xl px-5 md:px-10">
-            <div className="max-w-2xl">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
-                {content.team.eyebrow}
-              </p>
-              <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
-                {content.team.title}
-              </h2>
-              <p className="mt-4 text-base text-[var(--muted)]">
-                {content.team.lead}
-              </p>
-            </div>
-
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {content.team.members.map((member) => (
-                <div
-                  key={member.name}
-                  className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-6"
-                >
-                  <div className="flex items-center gap-4">
-                    <div
-                      aria-label={`Photo placeholder for ${member.name}`}
-                      className="flex h-14 w-14 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg)] font-display text-2xl text-[var(--accent)]"
-                    >
-                      {member.initials}
-                    </div>
-                    <div>
-                      <h3 className="font-display text-2xl text-[var(--ink)]">
-                        {member.name}
-                      </h3>
-                      <p className="text-xs font-medium text-[var(--accent)]">
-                        {member.role}
+                <div className="mt-4 space-y-3 text-xs leading-relaxed text-[var(--muted)]">
+                  {content.onsitePlan.days.map((d) => (
+                    <div key={d.day}>
+                      <p className="font-medium text-[var(--ink)]">
+                        {d.day} · {d.focus}
                       </p>
+                      <p className="mt-0.5">{d.tasks[0]}</p>
                     </div>
-                  </div>
-                  <p className="mt-4 text-xs leading-relaxed text-[var(--muted)]">
-                    {member.bio}
-                  </p>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
           </div>
         </section>
@@ -813,7 +632,7 @@ export function AbhijnanaShowcase() {
 
             <div className="flex items-center gap-2 text-xs text-[var(--muted)]">
               <Users className="h-3.5 w-3.5" />
-              <span>Rashmi · Shardul · Shalini · IIT Delhi On-Site Candidate (2026)</span>
+              <span>Team: Kritik &amp; Suhani · FITT × Microsoft AI Hackathon (2026)</span>
             </div>
           </div>
         </div>

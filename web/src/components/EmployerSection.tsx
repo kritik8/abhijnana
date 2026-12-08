@@ -14,7 +14,7 @@ export function EmployerSection() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
-              {mod.eyebrow}
+              06 · Employer module
             </p>
             <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
               {mod.title}
